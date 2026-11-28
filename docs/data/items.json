@@ -1129,6 +1129,151 @@
     "bottom": 0.9966
    },
    "estimated": false
+  },
+  {
+   "id": "suede-shoes-beige",
+   "name": "Suede shoes, beige",
+   "brand": "Vistula",
+   "cat": "shoes",
+   "img": "img/suede-shoes-beige.webp?v=5479a8",
+   "url": "https://vistula.pl/be%C5%BCowe-buty-vistula-47646-1",
+   "size": "41",
+   "sizes": {
+    "38": {
+     "length": 27.0
+    },
+    "39": {
+     "length": 27.7
+    },
+    "40": {
+     "length": 28.3
+    },
+    "41": {
+     "length": 29.0
+    },
+    "42": {
+     "length": 29.7
+    },
+    "43": {
+     "length": 30.3
+    },
+    "44": {
+     "length": 31.0
+    },
+    "45": {
+     "length": 31.7
+    },
+    "46": {
+     "length": 32.3
+    },
+    "47": {
+     "length": 33.0
+    }
+   },
+   "color": "beige",
+   "notes": "",
+   "placeholder": false,
+   "owned": true,
+   "price": 249.99,
+   "bought": "2024-09",
+   "store": "Vistula",
+   "photo": {
+    "w": 553,
+    "h": 294,
+    "top": 0.0,
+    "hem": 0.9966,
+    "bottom": 0.9966
+   },
+   "estimated": false
+  },
+  {
+   "id": "long-sleeve-polo-regular-fit",
+   "name": "Long-sleeve polo, regular fit",
+   "brand": "Reserved",
+   "cat": "top",
+   "img": "img/long-sleeve-polo-regular-fit.webp?v=1d0c48",
+   "url": "https://www.reserved.com/pl/pl/longsleeve-polo-regular-yu923-08x",
+   "size": "S",
+   "sizes": {
+    "S": {
+     "length": 70,
+     "chest": 108,
+     "shoulder": 46
+    }
+   },
+   "color": "beige",
+   "notes": "ref YU923-08X",
+   "placeholder": false,
+   "owned": true,
+   "price": 69.99,
+   "bought": "2024-01",
+   "store": "Reserved",
+   "photo": {
+    "w": 655,
+    "h": 700,
+    "top": 0.0,
+    "hem": 0.9643,
+    "bottom": 0.9986
+   },
+   "estimated": true
+  },
+  {
+   "id": "silk-grenadine-tie-silver",
+   "name": "Silk grenadine tie, silver",
+   "brand": "Tiestore",
+   "cat": "acc",
+   "img": "img/silk-grenadine-tie-silver.webp?v=3ecabc",
+   "url": "https://tiestore.pl",
+   "size": "one size",
+   "sizes": {
+    "one size": {
+     "length": 30
+    }
+   },
+   "color": "grey",
+   "notes": "garza fina grenadine, 3-fold, tipped; ref KSG61_62",
+   "placeholder": false,
+   "owned": true,
+   "price": 329.0,
+   "bought": "2026-08",
+   "store": "Tiestore.pl",
+   "photo": {
+    "w": 185,
+    "h": 700,
+    "top": 0.0,
+    "hem": 0.9986,
+    "bottom": 0.9986
+   },
+   "estimated": true
+  },
+  {
+   "id": "linen-pocket-square-white",
+   "name": "Linen pocket square, white",
+   "brand": "Tiestore",
+   "cat": "acc",
+   "img": "img/linen-pocket-square-white.webp?v=9590a4",
+   "url": "https://tiestore.pl",
+   "size": "one size",
+   "sizes": {
+    "one size": {
+     "length": 30
+    }
+   },
+   "color": "white",
+   "notes": "ref PL1894",
+   "placeholder": false,
+   "owned": true,
+   "price": 99.0,
+   "bought": "2026-08",
+   "store": "Tiestore.pl",
+   "photo": {
+    "w": 586,
+    "h": 700,
+    "top": 0.0014,
+    "hem": 0.9986,
+    "bottom": 0.9986
+   },
+   "estimated": true
   }
  ]
 }

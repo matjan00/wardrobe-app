@@ -11,7 +11,7 @@ a shop link OR a description, optionally followed by fields separated with |
 
 Fields:  size X           the size you own (as the shop writes it)
          photo FILE       a photo in import/photos (laid flat or hung, plain background)
-         cat top|bottom|jacket|shoes   if the guess is wrong
+         cat top|bottom|jacket|shoes|acc   if the guess is wrong (acc: tie, pocket square, belt...)
          worn N           times already worn before the app (counts towards cost per wear)
          tint X           recolour the photo when the shop's colour differs from yours
                           (a colour name from the list below, or #rrggbb), keeping folds and shading
@@ -36,6 +36,7 @@ TYPICAL = {
     'jacket': {'length': 68, 'chest': 114, 'shoulder': 47},
     'bottom': {'length': 104, 'waist': 82, 'front rise': 29, 'inseam': 78},
     'shoes': {'length': 29},
+    'acc': {'length': 30},   # accessories are drawn small in the corner of an outfit, size barely matters
 }
 # the outfit picture draws every piece at true size from its length, so estimate that per kind of garment
 KIND_LENGTH = [(r'overcoat|\bcoat\b|trench|parka', 100), (r'turtleneck|sweater|knit|jumper|cardigan|hoodie|sweatshirt', 66),
@@ -175,6 +176,8 @@ def placeholder(cat, colour, shorts=False, long_sleeves=False):
     elif cat == 'bottom':
         h = 380 if shorts else 690
         d.polygon([(150, 0), (450, 0), (470, h), (320, h), (300, 230), (280, h), (130, h)], fill=c)
+    elif cat == 'acc':
+        d.rounded_rectangle([150, 150, 450, 550], 40, fill=c)
     else:
         W, H = 600, 300
         im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -284,7 +287,7 @@ def main(path, wishlist=False):
 
         # measurements: shop size chart, else the user's numbers, else typical ones
         sizes = (info or {}).get('sizes') or {}
-        size = f.get('size')
+        size = f.get('size') or ('one size' if cat == 'acc' else None)
         if cat == 'shoes' and not sizes:
             sizes = {str(eu): {'length': round((eu - 2) / 1.5 + 3, 1)} for eu in range(38, 48)}
         if meas:

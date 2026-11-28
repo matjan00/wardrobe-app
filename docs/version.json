@@ -1,6 +1,11 @@
 {
- "version": "1.0.20",
+ "version": "1.0.21",
  "notes": [
+  {
+   "version": "1.0.21",
+   "date": "2026-11-28",
+   "text": "Added beige Vistula suede shoes, Reserved long-sleeve polo, silver grenadine tie, white linen pocket square"
+  },
   {
    "version": "1.0.20",
    "date": "2026-10-13",
@@ -95,12 +100,7 @@
    "version": "1.0.2",
    "date": "2026-10-03",
    "text": "Update button now installs right away"
-  },
-  {
-   "version": "1.0.1",
-   "date": "2026-10-03",
-   "text": "Added Zara suede penny loafers, dark brown"
   }
  ],
- "date": "2026-10-13"
+ "date": "2026-11-28"
 }
