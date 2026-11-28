@@ -16,9 +16,9 @@ A personal closet manager, in the spirit of Indyx. In order of importance:
 
 1. Plan outfits: put looks together from pieces he owns and plan which day to wear them.
 2. Know the closet: every piece in one place with its photo, size, measurements, price and details.
-3. Shopping and wishlist: keep track of what he wants and decide what to buy next, informed by what he already owns.
+3. Ideas and wishlist: decide what to buy next (fewer, better pieces), informed by what he owns and what he likes.
 
-Cost per wear and wear tracking support these jobs; they are not the headline.
+
 
 ## Positioning
 
@@ -33,8 +33,11 @@ A private, free, single-user closet that lives on his own phone: no account, no 
 
 ## Capabilities and Constraints
 
-- Tabs: Closet, Outfits (with builder), Plan (calendar), Wishlist, Insights.
-- Outfit picture: real product cut-outs in a flat lay, every piece at true size from its length measurement. Stacked view and tuck-in were tried and dropped. No avatar, mannequin or body figure (tried and rejected). No AI try-on (tried, results looked bad).
+- Rebuilt 2026-11-28 (owner asked for less info per piece and recommendations). Tabs: Closet, Outfits (builder with pairing tips), Ideas (basics check, ideas from Claude ranked by new outfits made, like / not for me / have similar, wishlist).
+- A piece is: photo, name, brand, type (shirt, tee, knit, trousers, shoes, outer, acc), colour, style (casual, smart casual, office), optional price and link. No sizes, measurements, season, wear history, calendar or stats (owner removed them).
+- Outfit picture: a simple photo grid of the pieces (owner's choice). No avatar, mannequin or AI try-on (tried and rejected).
+- Ideas come from Claude in docs/data/ideas.json. Answers sync automatically to the owner's private repo matjan00/wardrobe-data (feedback.json) when a GitHub key is saved in Settings; Claude reads it before new suggestions.
+- Budget per piece: about 500 zł knitwear, 600 zł trousers and shoes. Secondhand (Vinted) welcome. No slim-fit trousers.
 - Single static HTML file in `docs/`, vanilla JS, no build step, hosted on GitHub Pages. Data in localStorage, own photos in IndexedDB, offline via service worker. Every release goes through `node tools/release.cjs "note"` so the phone shows an update notice.
 - Everything must stay free to run.
 - No sync between devices; backups are exported files.

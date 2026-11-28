@@ -1,6 +1,11 @@
 {
- "version": "1.0.21",
+ "version": "1.0.22",
  "notes": [
+  {
+   "version": "1.0.22",
+   "date": "2026-11-28",
+   "text": "New, simpler app: Closet, Outfits with pairing tips, and Ideas for what to buy next"
+  },
   {
    "version": "1.0.21",
    "date": "2026-11-28",
@@ -95,11 +100,6 @@
    "version": "1.0.3",
    "date": "2026-10-03",
    "text": "Safer photo storage, back button closes panels, closet search, outfit tags and other fixes"
-  },
-  {
-   "version": "1.0.2",
-   "date": "2026-10-03",
-   "text": "Update button now installs right away"
   }
  ],
  "date": "2026-11-28"

@@ -1,0 +1,105 @@
+{
+ "version": 1,
+ "updated": "2026-11-28",
+ "ideas": [
+  {
+   "id": "idea-oxford-blue",
+   "name": "Blue oxford button-down shirt",
+   "brand": "Kamakura, J.Crew or Ralph Lauren",
+   "type": "shirt",
+   "color": "light blue",
+   "dress": 2,
+   "price": 200,
+   "why": "The most useful shirt there is. Works with every pair of trousers you own, under both coats and under a jumper on office days. Oxford cloth is sturdy and gets softer with every wash.",
+   "search": "https://www.vinted.pl/catalog?search_text=oxford+button+down+shirt+S&price_to=250&order=relevance"
+  },
+  {
+   "id": "idea-navy-crew",
+   "name": "Navy lambswool or Shetland crewneck",
+   "brand": "J.Crew, Jamieson's, Johnstons of Elgin",
+   "type": "knit",
+   "color": "navy",
+   "dress": 2,
+   "price": 450,
+   "why": "You only have two jumpers, both turtlenecks. A navy crewneck goes over your linen and oxford shirts and works with olive, brown and grey trousers. Lambswool is warm, hard-wearing and cheaper than cashmere.",
+   "search": "https://www.vinted.pl/catalog?search_text=lambswool+crewneck+navy+S&price_to=500&order=relevance"
+  },
+  {
+   "id": "idea-grey-flannel",
+   "name": "Grey wool flannel trousers, regular or pleated fit",
+   "brand": "Suitsupply, Ring Jacket, Pini Parma",
+   "type": "trousers",
+   "color": "grey",
+   "dress": 3,
+   "price": 550,
+   "why": "The classic office trouser, and you have none in grey. It goes with every top and both pairs of loafers. Pick a regular or wide cut with a pleat, not slim.",
+   "search": "https://www.vinted.pl/catalog?search_text=wool+flannel+trousers+grey+pleated+W30&price_to=600&order=relevance"
+  },
+  {
+   "id": "idea-stone-chinos",
+   "name": "Stone or khaki chinos, relaxed fit",
+   "brand": "J.Crew, Buck Mason, Polo Ralph Lauren",
+   "type": "trousers",
+   "color": "stone",
+   "dress": 2,
+   "price": 300,
+   "why": "A light trouser to balance your dark ones. Works with navy, olive, white and black tops, and with sneakers or loafers. Look for a thick cotton twill.",
+   "search": "https://www.vinted.pl/catalog?search_text=chinos+relaxed+fit+W30+stone&price_to=350&order=relevance"
+  },
+  {
+   "id": "idea-suede-chukka",
+   "name": "Brown suede chukka boots",
+   "brand": "Sanders, Astorflex, Clarks",
+   "type": "shoes",
+   "color": "brown",
+   "dress": 2,
+   "price": 500,
+   "why": "Your shoes are all low. Boots fill the gap for autumn and winter, and brown suede works with jeans, olive and grey trousers. Goodyear-welted pairs can be resoled for years.",
+   "search": "https://www.vinted.pl/catalog?search_text=suede+chukka+boots+41&price_to=600&order=relevance"
+  },
+  {
+   "id": "idea-ecru-aran",
+   "name": "Ecru cable-knit or Aran jumper",
+   "brand": "Inis Meáin, Aran Crafts, vintage",
+   "type": "knit",
+   "color": "ecru",
+   "dress": 1,
+   "price": 400,
+   "why": "A thick, textured knit for weekends at home. Ecru looks great with your selvedge denim, olive trousers and the khaki Cossack jacket. Pure wool lasts decades and vintage ones are cheap on Vinted.",
+   "search": "https://www.vinted.pl/catalog?search_text=aran+jumper+wool+cream&price_to=450&order=relevance"
+  },
+  {
+   "id": "idea-navy-sportcoat",
+   "name": "Navy unstructured sport coat",
+   "brand": "Suitsupply Havana, Boglioli, Ring Jacket",
+   "type": "outer",
+   "color": "navy",
+   "dress": 3,
+   "price": 700,
+   "why": "Makes any shirt and trousers office-ready, and you can wear it with a T-shirt too. Your tie and pocket square have nothing to go with yet. This is over budget new, but often appears on Vinted for around 500 to 700 zł.",
+   "search": "https://www.vinted.pl/catalog?search_text=suitsupply+havana+navy+46&price_to=800&order=relevance"
+  },
+  {
+   "id": "idea-chore-jacket",
+   "name": "Brown corduroy or navy chore jacket",
+   "brand": "Timecatcher, Le Laboureur, Vetra",
+   "type": "outer",
+   "color": "brown",
+   "dress": 1,
+   "price": 450,
+   "why": "A light jacket between your canvas Cossack and the heavy overcoats. Throw it over a T-shirt or turtleneck. French workwear brands are well made and easy to find secondhand.",
+   "search": "https://www.vinted.pl/catalog?search_text=chore+jacket+corduroy+brown&price_to=500&order=relevance"
+  },
+  {
+   "id": "idea-white-sneakers",
+   "name": "Minimal white leather sneakers",
+   "brand": "Novesta, Veja, Oliver Cabell",
+   "type": "shoes",
+   "color": "white",
+   "dress": 1,
+   "price": 400,
+   "why": "Your only sneakers are blue. White ones go with everything casual you own, from jeans and chinos to linen trousers in summer.",
+   "search": "https://www.vinted.pl/catalog?search_text=white+leather+sneakers+41&price_to=450&order=relevance"
+  }
+ ]
+}
