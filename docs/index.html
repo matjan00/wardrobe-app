@@ -169,7 +169,7 @@ h1{font-family:Fraunces,serif;font-weight:500;font-size:27px;margin:0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_VERSION='1.0.22';
+const APP_VERSION='1.0.23';
 const KEY='wardrobe-db-v3',OLDKEY='wardrobe-db-v2';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -194,7 +194,15 @@ function guessColour(it){if(it.color&&COLOURS[it.color.toLowerCase()])return it.
 
 /* ===== storage ===== */
 let db={items:[],outfits:[],wishlist:[],feedback:{},seen:[],settings:{},sync:{}};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Phone storage is full.');return false}}
+/* every saved record gets a change time, so two devices can merge (newest change wins; deletions too) */
+let importing=false;
+function records(){const r={};for(const i of db.items)r['i:'+i.id]=i;for(const o of db.outfits)r['o:'+o.id]=o;for(const w of db.wishlist)r['w:'+w.id]=w;
+  for(const [k,v] of Object.entries(db.feedback||{}))r['f:'+k]=v;return r}
+const recHash=x=>{if(x==null)return '';const {imgEdited,typeSet,...y}=typeof x==='object'?x:{v:x};return JSON.stringify(y)};
+function stampAll(){db.stamp=db.stamp||{};db.hash=db.hash||{};db.gone=db.gone||{};const now=Date.now(),r=records();
+  for(const [k,v] of Object.entries(r)){const h=recHash(v);if(db.hash[k]!==h){db.hash[k]=h;db.stamp[k]=importing&&!(k in db.stamp)?0:importing?db.stamp[k]:now;delete db.gone[k]}}
+  for(const k of Object.keys(db.hash))if(!(k in r)){delete db.hash[k];if(!importing)db.gone[k]=now;delete db.stamp[k]}}
+function save(){stampAll();try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Phone storage is full.');return false}}
 function load(){
   try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.items)){db={...db,...v};return}}catch(e){}
   // first start of the new app: bring over pieces, outfits and wishlist from the old one (it stays saved too)
@@ -364,8 +372,8 @@ function suggest(quiet){const pick=l=>l[Math.floor(Math.random()*l.length)];
 function saveOutfit(){const items=Object.fromEntries(Object.entries(B.items).filter(([k,v])=>v&&itemById(v)));
   if(Object.keys(items).length<2){toast('Pick at least two pieces');return}
   const name=$('bName').value.trim();if(B.id)Object.assign(db.outfits.find(x=>x.id===B.id),{name,items});else db.outfits.unshift({id:'o-'+uid(),name,items});
-  B=null;save();renderAll();closeSheet();toast('Outfit saved')}
-function delOutfit(){db.outfits=db.outfits.filter(o=>o.id!==B.id);B=null;save();renderAll();closeSheet();toast('Outfit deleted')}
+  B=null;save();renderAll();queueSync();closeSheet();toast('Outfit saved')}
+function delOutfit(){db.outfits=db.outfits.filter(o=>o.id!==B.id);B=null;save();renderAll();queueSync();closeSheet();toast('Outfit deleted')}
 
 /* ===== ideas =====
    1. Basics a classic, relaxed closet usually has, checked against yours.
@@ -427,35 +435,55 @@ function saveWish(){const v=k=>$(k).value.trim();if(!v('wName')){$('wErr').textC
   db.wishlist.unshift({id:'w-'+uid(),name:v('wName'),type:v('wType'),price:v('wPrice')===''?null:+v('wPrice'),url:v('wUrl'),added:new Date().toISOString()});
   save();renderIdeas();queueSync();closeSheet();toast('Added to wishlist')}
 
-/* ===== sharing with Claude =====
-   With a GitHub key saved in Settings, every change writes a small summary (your answers,
-   wishlist and closet list, no photos) to your private wardrobe-data repository. */
-let syncTimer=null,syncState='';
-function syncNote(){const s=db.sync||{};if(!s.token)return 'Your answers stay on this phone. Add a sharing key in Settings so Claude sees them automatically.';
-  return syncState==='err'?"Couldn't share your answers last time. Check the key in Settings.":s.last?`Shared with Claude ${new Date(s.last).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:'Sharing is on.'}
-function queueSync(){if(!(db.sync||{}).token)return;clearTimeout(syncTimer);syncTimer=setTimeout(pushSync,1500)}
+/* ===== sync and sharing with Claude =====
+   With a GitHub key saved in Settings, the app keeps feedback.json in your private
+   wardrobe-data repository up to date. Every device with the key reads it, merges it
+   (newest change wins) and writes it back, so phone and laptop stay the same.
+   Your own photos stay on the device that took them. Claude reads the same file. */
+let syncTimer=null,syncState='',syncing=false,syncAgain=false;
+function syncNote(){const s=db.sync||{};if(!s.token)return 'Your answers stay on this device. Add a sharing key in Settings to sync your devices and share with Claude.';
+  return syncState==='err'?"Couldn't sync last time. Check your internet or the key in Settings.":s.last?`Synced ${new Date(s.last).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}.`:'Sync is on.'}
+function queueSync(){if(!(db.sync||{}).token)return;clearTimeout(syncTimer);syncTimer=setTimeout(doSync,1200)}
 function summary(){return {updated:new Date().toISOString(),app:APP_VERSION,
   feedback:Object.entries(db.feedback||{}).map(([id,k])=>{const x=IDEAS.find(i=>i.id===id);return {id,answer:k,name:x?x.name:id}}),
   wishlist:db.wishlist.map(w=>({name:w.name,brand:w.brand||'',type:w.type,price:w.price??null,url:w.url||'',from:w.from||null})),
   closet:db.items.map(i=>({id:i.id,name:i.name,brand:i.brand||'',type:i.type,color:i.color||'',style:DRESS[i.dress]||'',price:i.price??null,addedOnPhone:(i.id||'').startsWith('p-')})),
-  outfits:db.outfits.map(o=>({name:o.name||autoName(o.items),pieces:Object.values(o.items).map(id=>(itemById(id)||{}).name).filter(Boolean)}))}}
-async function pushSync(){const s=db.sync;if(!s||!s.token)return;const repo=s.repo||'matjan00/wardrobe-data',url=`https://api.github.com/repos/${repo}/contents/feedback.json`;
-  const h={Authorization:'Bearer '+s.token,Accept:'application/vnd.github+json'};
-  try{let sha;const g=await fetch(url,{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw g.status;
-    const body=JSON.stringify(summary(),null,1),content=btoa(unescape(encodeURIComponent(body)));
-    const p=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'Update from the Wardrobe app',content,...(sha?{sha}:{})})});
-    if(!p.ok)throw p.status;s.last=Date.now();syncState='ok';save()}catch(e){syncState='err'}
-  if($('v-ideas').classList.contains('on'))renderIdeas()}
+  outfits:db.outfits.map(o=>({name:o.name||autoName(o.items),pieces:Object.values(o.items).map(id=>(itemById(id)||{}).name).filter(Boolean)})),
+  state:{recs:records(),stamp:db.stamp||{},gone:db.gone||{}}}}
+function mergeState(st){if(!st||!st.recs)return false;const L=records(),ls=db.stamp||{},lg=db.gone||{},rs=st.stamp||{},rg=st.gone||{};let changed=false;
+  const keys=new Set([...Object.keys(L),...Object.keys(st.recs),...Object.keys(lg),...Object.keys(rg)]);const out={},stamp={},gone={};
+  for(const k of keys){const lt=k in L?(ls[k]||0):-1,rt=k in st.recs?(rs[k]||0):-1,lgt=lg[k]??-1,rgt=rg[k]??-1,g=Math.max(lgt,rgt);
+    const best=Math.max(lt,rt);
+    if(g>=0&&g>=best){gone[k]=g;if(k in L)changed=true;continue}
+    if(rt>lt){let r=st.recs[k];if(k.startsWith('i:')&&L[k]&&r.img&&r.img.startsWith('idb:')&&!PH[r.img.slice(4)])r={...r,img:L[k].img};
+      out[k]=r;stamp[k]=rt;if(recHash(r)!==recHash(L[k]||null))changed=true}else{out[k]=L[k];stamp[k]=lt}}
+  if(!changed)return false;
+  const pick=(pre,arr)=>{const order=arr.map(x=>pre+x.id);for(const k of Object.keys(out))if(k.startsWith(pre)&&!order.includes(k))order.push(k);return order.filter(k=>k in out).map(k=>out[k])};
+  db.items=pick('i:',db.items);db.outfits=pick('o:',db.outfits);db.wishlist=pick('w:',db.wishlist);
+  db.feedback={};for(const [k,v] of Object.entries(out))if(k.startsWith('f:'))db.feedback[k.slice(2)]=v;
+  db.seen=[...new Set([...(db.seen||[]),...Object.keys(gone).filter(k=>k.startsWith('i:')).map(k=>k.slice(2))])];
+  db.stamp=stamp;db.gone=gone;db.hash={};for(const [k,v] of Object.entries(out))db.hash[k]=recHash(v);return true}
+async function doSync(){const s=db.sync;if(!s||!s.token)return;if(syncing){syncAgain=true;return}syncing=true;
+  const repo=s.repo||'matjan00/wardrobe-data',url=`https://api.github.com/repos/${repo}/contents/feedback.json`,h={Authorization:'Bearer '+s.token,Accept:'application/vnd.github+json'};
+  try{for(let tries=0;tries<3;tries++){let sha,remote=null;const g=await fetch(url+'?t='+Date.now(),{headers:h,cache:'no-store'});
+      if(g.ok){const j=await g.json();sha=j.sha;try{remote=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}catch(e){}}else if(g.status!==404)throw g.status;
+      if(remote&&mergeState(remote.state)){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+      const content=btoa(unescape(encodeURIComponent(JSON.stringify(summary(),null,1))));
+      const p=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify({message:'Update from the Wardrobe app',content,...(sha?{sha}:{})})});
+      if(p.ok){s.last=Date.now();syncState='ok';localStorage.setItem(KEY,JSON.stringify(db));break}
+      if(p.status!==409&&p.status!==422)throw p.status}}catch(e){syncState='err'}
+  syncing=false;if($('v-ideas').classList.contains('on'))renderIdeas();if(syncAgain){syncAgain=false;queueSync()}}
+const pushSync=doSync;
 
 /* ===== settings ===== */
 function settingsSheet(){const s=db.sync||{},up=remoteVer&&newer(remoteVer.version,APP_VERSION);
   openSheet(`<h2>Settings</h2><div class="meta">Version ${APP_VERSION}${up?` · ${remoteVer.version} is ready`:''}</div>
    ${up?`<div class="btns"><button class="btn" data-act="doUpdate">Update now</button></div>`:`<div class="btns"><button class="btn sec" data-act="checkUpd">Check for updates</button></div>`}
-   <div class="sect"><span>Share with Claude</span></div>
-   <div class="form"><div class="f"><label for="sTok">GitHub key for wardrobe-data</label><input id="sTok" type="password" autocomplete="off" value="${esc(s.token||'')}" placeholder="github_pat_…"></div>
+   <div class="sect"><span>Sync and share with Claude</span></div>
+   <div class="form"><div class="f"><label for="sTok">GitHub key for wardrobe-data (use the same key on every device)</label><input id="sTok" type="password" autocomplete="off" value="${esc(s.token||'')}" placeholder="github_pat_…"></div>
    <div class="f"><label for="sRepo">Repository</label><input id="sRepo" value="${esc(s.repo||'matjan00/wardrobe-data')}"></div></div>
    <p class="note">${esc(syncNote())}</p>
-   <div class="btns"><button class="btn" data-act="saveSync">Save and share now</button></div>
+   <div class="btns"><button class="btn" data-act="saveSync">Save and sync now</button></div>
    <div class="sect"><span>Backup</span></div>
    <div class="btns"><button class="btn sec" data-act="export">Export backup</button><label class="btn sec" style="cursor:pointer">Import<input type="file" accept="application/json" id="impFile" hidden></label></div>
    <div class="sect"><span>Look</span></div>
@@ -475,7 +503,7 @@ const ACT={close:closeSheet,settings:settingsSheet,addItem:()=>itemForm(),editIt
  boughtWish:id=>{const w=db.wishlist.find(x=>x.id===id);db.wishlist=db.wishlist.filter(x=>x!==w);save();renderIdeas();queueSync();itemForm(null,{name:w.name,brand:w.brand,type:w.type||'shirt',color:w.color||'',dress:w.dress||2,price:w.price,url:w.url})},
  toggleHidden:()=>{showHidden=!showHidden;renderIdeas()},doUpdate:()=>applyUpdate(),checkUpd:()=>checkUpdate(true),export:exportBackup,
  saveSync:()=>{db.sync={...(db.sync||{}),token:$('sTok').value.trim(),repo:$('sRepo').value.trim()||'matjan00/wardrobe-data'};save();
-   if(db.sync.token)pushSync().then(()=>{toast(syncState==='ok'?'Shared with Claude':"Couldn't share. Check the key.");settingsSheet()});else{toast('Sharing is off');settingsSheet()}}};
+   if(db.sync.token)pushSync().then(()=>{toast(syncState==='ok'?'Synced':"Couldn't sync. Check the key.");settingsSheet()});else{toast('Sharing is off');settingsSheet()}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.id)}});
 document.querySelector('.nav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v)};
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('.nav [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
@@ -501,25 +529,25 @@ async function applyUpdate(){toast('Updating…');const reg='serviceWorker' in n
   location.reload()}
 const hadController='serviceWorker' in navigator&&!!navigator.serviceWorker.controller;
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;location.reload()}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkUpdate();doSync()}});
 
 /* ===== start =====
    Pieces Claude imports arrive in data/items.json. Pieces already on the phone keep your edits;
    type, colour and style fill in only where you haven't set them. */
 async function boot(){
-  load();applyTheme();idb=await idbOpen();
+  importing=true;load();applyTheme();idb=await idbOpen();
   if(idb){try{const all=await idbAll();for(const [k,b] of Object.entries(all))PH[k]=URL.createObjectURL(b)}catch(e){}}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   const get=async p=>{try{const r=await fetch(p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
   const [items,wish,ideas]=await Promise.all([get('data/items.json'),get('data/wishlist.json'),get('data/ideas.json')]);
-  const seen=new Set(db.seen||[]);
+  const seen=new Set(db.seen||[]);importing=true;
   if(items)for(const s of items.items.filter(i=>i.owned)){const cur=itemById(s.id);
     const base={type:s.type||guessType(s.cat,s.name),color:s.color||guessColour(s),dress:s.dress||2};
     if(cur){if(!cur.imgEdited)cur.img=s.img;if(!cur.url)cur.url=s.url;if(!cur.typeSet){cur.type=base.type;cur.dress=base.dress;if(!cur.color||!COLOURS[cur.color])cur.color=base.color;cur.typeSet=true}}
     else if(!seen.has(s.id)){db.items.push({id:s.id,name:s.name,brand:s.brand||'',...base,price:s.price??null,url:s.url||'',img:s.img,typeSet:true,added:s.added||new Date().toISOString()});seen.add(s.id)}}
   if(wish)for(const s of wish.items||[])if(!db.wishlist.some(w=>w.id===s.id)&&!seen.has(s.id)){db.wishlist.push({added:new Date().toISOString(),...s});seen.add(s.id)}
   if(ideas){const ids=new Set((db.ideaIds||[]));IDEAS=ideas.ideas||[];if(IDEAS.some(x=>!ids.has(x.id)))db.ideasSeen=false;db.ideaIds=IDEAS.map(x=>x.id)}
-  db.seen=[...seen];save();renderAll();checkUpdate();queueSync();
+  db.seen=[...seen];save();importing=false;renderAll();checkUpdate();doSync();
   if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
 boot();
 </script>

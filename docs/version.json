@@ -1,6 +1,11 @@
 {
- "version": "1.0.22",
+ "version": "1.0.23",
  "notes": [
+  {
+   "version": "1.0.23",
+   "date": "2026-11-28",
+   "text": "Phone and laptop now stay in sync: likes, wishlist, outfits and pieces"
+  },
   {
    "version": "1.0.22",
    "date": "2026-11-28",
@@ -95,11 +100,6 @@
    "version": "1.0.4",
    "date": "2026-10-03",
    "text": "Added Timecatcher 1966 selvedge denim jeans"
-  },
-  {
-   "version": "1.0.3",
-   "date": "2026-10-03",
-   "text": "Safer photo storage, back button closes panels, closet search, outfit tags and other fixes"
   }
  ],
  "date": "2026-11-28"

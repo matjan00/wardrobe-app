@@ -36,7 +36,7 @@ A private, free, single-user closet that lives on his own phone: no account, no 
 - Rebuilt 2026-11-28 (owner asked for less info per piece and recommendations). Tabs: Closet, Outfits (builder with pairing tips), Ideas (basics check, ideas from Claude ranked by new outfits made, like / not for me / have similar, wishlist).
 - A piece is: photo, name, brand, type (shirt, tee, knit, trousers, shoes, outer, acc), colour, style (casual, smart casual, office), optional price and link. No sizes, measurements, season, wear history, calendar or stats (owner removed them).
 - Outfit picture: a simple photo grid of the pieces (owner's choice). No avatar, mannequin or AI try-on (tried and rejected).
-- Ideas come from Claude in docs/data/ideas.json. Answers sync automatically to the owner's private repo matjan00/wardrobe-data (feedback.json) when a GitHub key is saved in Settings; Claude reads it before new suggestions.
+- Ideas come from Claude in docs/data/ideas.json. Two-way sync: every device with the GitHub key saved in Settings merges docs state in the private repo matjan00/wardrobe-data (feedback.json, newest change wins, deletions included; own photos stay on their device). Claude reads it before new suggestions.
 - Budget per piece: about 500 zł knitwear, 600 zł trousers and shoes. Secondhand (Vinted) welcome. No slim-fit trousers.
 - Single static HTML file in `docs/`, vanilla JS, no build step, hosted on GitHub Pages. Data in localStorage, own photos in IndexedDB, offline via service worker. Every release goes through `node tools/release.cjs "note"` so the phone shows an update notice.
 - Everything must stay free to run.
