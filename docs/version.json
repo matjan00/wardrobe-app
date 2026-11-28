@@ -1,6 +1,11 @@
 {
- "version": "1.0.24",
+ "version": "1.0.25",
  "notes": [
+  {
+   "version": "1.0.25",
+   "date": "2026-11-28",
+   "text": "Real Vinted finds under ideas, target prices and deal alerts on your wishlist"
+  },
   {
    "version": "1.0.24",
    "date": "2026-11-28",
@@ -95,11 +100,6 @@
    "version": "1.0.6",
    "date": "2026-10-03",
    "text": "Today on the Closet tab: one tap to log what you're wearing. Undo, a calmer builder, dark mode and easier reading."
-  },
-  {
-   "version": "1.0.5",
-   "date": "2026-10-03",
-   "text": "Added 5 Timecatcher T-shirts from order TC9338"
   }
  ],
  "date": "2026-11-28"

@@ -78,6 +78,7 @@ h1{font-family:Fraunces,serif;font-weight:500;font-size:27px;margin:0}
 .idea p{font-size:13.5px;line-height:1.45;margin:0}
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .sm{flex:1;min-width:0;height:40px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;padding:0 10px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.sm{color:inherit}
 .sm.pri{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .sm.on{background:var(--good);border-color:var(--good);color:var(--on-ink)}
 .linkbtn{border:0;background:none;color:var(--accent);font-size:13.5px;font-weight:500;cursor:pointer;padding:8px 2px}
@@ -193,7 +194,7 @@ h1{font-family:Fraunces,serif;font-weight:500;font-size:27px;margin:0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_VERSION='1.0.24';
+const APP_VERSION='1.0.25';
 const KEY='wardrobe-db-v3',OLDKEY='wardrobe-db-v2';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -416,7 +417,12 @@ const BASICS=[
  ['Warm coat',i=>i.type==='outer'&&+i.dress===3],
  ['Sport coat or blazer',i=>i.type==='outer'&&/blazer|sport coat|jacket/i.test(i.name)&&+i.dress>=2],
 ];
-let IDEAS=[],showHidden=false;
+let IDEAS=[],showHidden=false,FINDS={finds:[]};
+const findsFor=id=>FINDS.finds.filter(f=>f.idea===id);
+// a wish's price is its target: finds at or under it count as a deal
+function targetOf(id){const w=db.wishlist.find(x=>x.from===id);return w&&w.price!=null?+w.price:null}
+function findRows(id){const t=targetOf(id);return findsFor(id).map(f=>`<a class="lp" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="pic photo"><img src="${esc(f.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div><div><b>${esc(f.title)}</b><small>${money(f.price)} · size ${esc(f.size)} · ${esc(f.condition)}${t!=null&&f.price<=t?' · <span style="color:var(--good);font-weight:600">under your target</span>':''}</small></div></a>`).join('')}
+const deals=()=>db.wishlist.filter(w=>w.from&&w.price!=null).flatMap(w=>findsFor(w.from).filter(f=>f.price<=+w.price).map(f=>({...f,wish:w.name})));
 const FB={like:'Liked',no:'Not for me',have:'Have similar'};
 function renderIdeas(){
   const fb=db.feedback||{},have=BASICS.map(([l,f])=>[l,db.items.some(f)]),missing=have.filter(x=>!x[1]).length;
@@ -425,10 +431,12 @@ function renderIdeas(){
   const card=x=>`<div class="idea"><div class="head">${picHTML(x)}<div><h3>${esc(x.name)}</h3><div class="meta">${esc(x.brand||'')}${x.price?` · around ${money(x.price)}`:''}</div>
     ${x.n!=null?`<span class="badge ${x.n>=8?'hi':''}">+${x.n} new outfit${x.n===1?'':'s'}</span>`:''}</div></div>
     ${x.vibe?`<div class="meta" style="margin:0">${esc(x.vibe)}${x.s<0?' · has a colour you avoid':''}</div>`:''}<p><b>Why:</b> ${esc(x.why)}</p>
+    ${findsFor(x.id).length?`<details><summary class="linkbtn" style="list-style:none">Real finds on Vinted (${findsFor(x.id).length})</summary><div style="margin-top:8px">${findRows(x.id)}</div></details>`:''}
     <div class="acts">${x.search?`<a class="sm" href="${esc(x.search)}" target="_blank" rel="noopener">Search Vinted</a>`:''}${x.url?`<a class="sm" href="${esc(x.url)}" target="_blank" rel="noopener">Shop</a>`:''}</div>
     <div class="acts">${['like','no','have'].map(k=>`<button class="sm ${fb[x.id]===k?'on':''}" data-fb="${k}" data-id="${x.id}">${k==='like'?'♥ Like':FB[k]}</button>`).join('')}</div></div>`;
   $('ideas').innerHTML=`
    <div class="card prof"><div>${db.profile?`<b>Your style:</b> ${esc([...(db.profile.vibes||[]),...(db.profile.likes||[]).map(c=>c)].join(', ')||'not set')}`:'Take the 1-minute style quiz so ideas and looks fit your taste.'}</div><button class="sm pri" style="flex:none" data-act="quiz">${db.profile?'Edit':'Start'}</button></div>
+   ${deals().length?`<div class="sect"><span>Deals on your wishlist</span><span>${deals().length}</span></div>${deals().map(f=>`<a class="row" href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="pic photo"><img src="${esc(f.photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div><b>${esc(f.title)}</b><small>${money(f.price)} · size ${esc(f.size)} · for your ${esc(f.wish.toLowerCase())}</small></div></a>`).join('')}`:''}
    <div class="sect"><span>Basics check</span><span>${missing?missing+' missing':'all there'}</span></div>
    <div class="card gaps">${have.map(([l,ok])=>`<div class="gap ${ok?'ok':'miss'}"><i>${ok?'✓':''}</i><span>${esc(l)}</span></div>`).join('')}</div>
    <div class="sect"><span>Ideas for you</span><span>${fresh.length}</span></div>
@@ -438,7 +446,7 @@ function renderIdeas(){
    <button class="linkbtn" data-act="addWish">+ Add something yourself</button>
    ${hidden.length?`<div class="sect"><span>Hidden</span><button class="linkbtn" style="padding:0" data-act="toggleHidden">${showHidden?'Hide':'Show'} ${hidden.length}</button></div>${showHidden?hidden.map(card).join(''):''}`:''}
    <p class="note">${syncNote()}</p>`;
-  $('ideaDot').classList.toggle('on',fresh.length>0&&!db.ideasSeen)}
+  $('ideaDot').classList.toggle('on',(fresh.length>0&&!db.ideasSeen)||deals().some(f=>!(db.dealsSeen||[]).includes(f.url)))}
 $('ideas').onclick=e=>{const b=e.target.closest('[data-fb]');if(b)return setFb(b.dataset.id,b.dataset.fb);const w=e.target.closest('[data-wish]');if(w)wishSheet(w.dataset.wish)};
 function setFb(id,k){const x=IDEAS.find(i=>i.id===id);if(!x)return;db.feedback=db.feedback||{};
   if(db.feedback[id]===k){delete db.feedback[id];if(k==='like')db.wishlist=db.wishlist.filter(w=>w.from!==id)}
@@ -448,9 +456,12 @@ function setFb(id,k){const x=IDEAS.find(i=>i.id===id);if(!x)return;db.feedback=d
 function wishSheet(id){const w=db.wishlist.find(x=>x.id===id);if(!w)return;
   openSheet(`<h2>${esc(w.name)}</h2><div class="meta">${esc([w.brand,TYPE1[w.type]].filter(Boolean).join(' · '))}</div>
    <div class="facts"><div><small>Price</small><b>${money(w.price)}</b></div><div><small>New outfits</small><b>${goesWith({...w,id:'__x'})??'–'}</b></div><div><small>Type</small><b>${TYPE1[w.type]||'–'}</b></div></div>
-   ${w.url?`<div class="btns"><a class="btn sec" href="${esc(w.url)}" target="_blank" rel="noopener">Open link</a></div>`:''}
+   <div class="f"><label for="wTarget">Your target price (zł)</label><input id="wTarget" type="number" inputmode="decimal" value="${esc(w.price)}" data-wid="${id}"></div><p class="note">Finds at or under this price are flagged as deals.</p>
+   ${w.from&&findsFor(w.from).length?`<div class="sect"><span>Real finds on Vinted</span></div>${findRows(w.from)}`:''}
+   ${w.url?`<div class="btns"><a class="btn sec" href="${esc(w.url)}" target="_blank" rel="noopener">Search Vinted</a></div>`:''}
    <div class="btns"><button class="btn" data-act="boughtWish" data-id="${id}">I bought it</button></div>
    <div class="btns"><button class="btn danger" data-act="delWish" data-id="${id}">Remove</button></div>`)}
+$('sheet').addEventListener('change',e=>{const t=e.target.closest('#wTarget');if(!t)return;const w=db.wishlist.find(x=>x.id===t.dataset.wid);if(!w)return;w.price=t.value===''?null:+t.value;save();renderIdeas();queueSync();toast('Target saved')});
 function wishForm(){openSheet(`<h2>Add to wishlist</h2><div class="form">
    <div class="f"><label for="wName">What</label><input id="wName" placeholder="Brown suede chukka boots"></div>
    <div class="two"><div class="f"><label for="wType">Type</label><select id="wType">${Object.keys(TYPE1).map(k=>`<option value="${k}">${TYPE1[k]}</option>`).join('')}</select></div>
@@ -606,7 +617,7 @@ const ACT={close:closeSheet,settings:settingsSheet,addItem:()=>itemForm(),editIt
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.id)}});
 document.querySelector('.nav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v)};
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('.nav [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
-  if(v==='ideas'&&!db.ideasSeen){db.ideasSeen=true;save()}renderAll();window.scrollTo(0,0)}
+  if(v==='ideas'){db.ideasSeen=true;db.dealsSeen=deals().map(f=>f.url);save()}renderAll();window.scrollTo(0,0)}
 function renderAll(){renderCloset();renderOutfits();renderBook();renderIdeas();renderLearn()}
 
 /* ===== updates (same as before: version.json says what's out, Update switches over) ===== */
@@ -638,7 +649,8 @@ async function boot(){
   if(idb){try{const all=await idbAll();for(const [k,b] of Object.entries(all))PH[k]=URL.createObjectURL(b)}catch(e){}}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   const get=async p=>{try{const r=await fetch(p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
-  const [items,wish,ideas,looks,learn]=await Promise.all([get('data/items.json'),get('data/wishlist.json'),get('data/ideas.json'),get('data/looks.json'),get('data/learn.json')]);
+  const [items,wish,ideas,looks,learn,finds]=await Promise.all([get('data/items.json'),get('data/wishlist.json'),get('data/ideas.json'),get('data/looks.json'),get('data/learn.json'),get('data/finds.json')]);
+  if(finds)FINDS=finds;
   if(looks)LOOKS=looks.looks||[];if(learn)LEARN=learn;
   const seen=new Set(db.seen||[]);importing=true;
   if(items)for(const s of items.items.filter(i=>i.owned)){const cur=itemById(s.id);

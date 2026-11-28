@@ -33,7 +33,7 @@ A private, free, single-user closet that lives on his own phone: no account, no 
 
 ## Capabilities and Constraints
 
-- Rebuilt 2026-11-28 (owner asked for less info per piece and recommendations). Tabs: Closet, Outfits (my outfits + Lookbook from data/looks.json matched to the closet), Ideas (style quiz profile, basics check, ideas from data/ideas.json ranked by taste then new outfits, like / not for me / have similar, wishlist), Learn (lessons and brand guide from data/learn.json).
+- Rebuilt 2026-11-28 (owner asked for less info per piece and recommendations). Tabs: Closet, Outfits (my outfits + Lookbook from data/looks.json matched to the closet), Ideas (style quiz profile, basics check, ideas from data/ideas.json ranked by taste then new outfits, like / not for me / have similar, wishlist), Learn (lessons and brand guide from data/learn.json). Real Vinted finds per idea in data/finds.json (Claude refreshes via the vinted tool on the laptop); wishlist price = target, finds at or under it show as deals.
 - A piece is: photo, name, brand, type (shirt, tee, knit, trousers, shoes, outer, acc), colour, style (casual, smart casual, office), optional price and link. No sizes, measurements, season, wear history, calendar or stats (owner removed them).
 - Outfit picture: a simple photo grid of the pieces (owner's choice). No avatar, mannequin or AI try-on (tried and rejected).
 - Ideas come from Claude in docs/data/ideas.json. Two-way sync: every device with the GitHub key saved in Settings merges docs state in the private repo matjan00/wardrobe-data (feedback.json, newest change wins, deletions included; own photos stay on their device). Claude reads it before new suggestions.
