@@ -11,7 +11,8 @@
    "dress": 2,
    "price": 200,
    "why": "The most useful shirt there is. Works with every pair of trousers you own, under both coats and under a jumper on office days. Oxford cloth is sturdy and gets softer with every wash.",
-   "search": "https://www.vinted.pl/catalog?search_text=oxford+button+down+shirt+S&price_to=250&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=oxford+button+down+shirt+S&price_to=250&order=relevance",
+   "vibe": "Ivy"
   },
   {
    "id": "idea-navy-crew",
@@ -22,7 +23,8 @@
    "dress": 2,
    "price": 450,
    "why": "You only have two jumpers, both turtlenecks. A navy crewneck goes over your linen and oxford shirts and works with olive, brown and grey trousers. Lambswool is warm, hard-wearing and cheaper than cashmere.",
-   "search": "https://www.vinted.pl/catalog?search_text=lambswool+crewneck+navy+S&price_to=500&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=lambswool+crewneck+navy+S&price_to=500&order=relevance",
+   "vibe": "Ivy"
   },
   {
    "id": "idea-grey-flannel",
@@ -33,7 +35,8 @@
    "dress": 3,
    "price": 550,
    "why": "The classic office trouser, and you have none in grey. It goes with every top and both pairs of loafers. Pick a regular or wide cut with a pleat, not slim.",
-   "search": "https://www.vinted.pl/catalog?search_text=wool+flannel+trousers+grey+pleated+W30&price_to=600&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=wool+flannel+trousers+grey+pleated+W30&price_to=600&order=relevance",
+   "vibe": "Tailoring"
   },
   {
    "id": "idea-stone-chinos",
@@ -44,7 +47,8 @@
    "dress": 2,
    "price": 300,
    "why": "A light trouser to balance your dark ones. Works with navy, olive, white and black tops, and with sneakers or loafers. Look for a thick cotton twill.",
-   "search": "https://www.vinted.pl/catalog?search_text=chinos+relaxed+fit+W30+stone&price_to=350&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=chinos+relaxed+fit+W30+stone&price_to=350&order=relevance",
+   "vibe": "Ivy"
   },
   {
    "id": "idea-suede-chukka",
@@ -55,7 +59,8 @@
    "dress": 2,
    "price": 500,
    "why": "Your shoes are all low. Boots fill the gap for autumn and winter, and brown suede works with jeans, olive and grey trousers. Goodyear-welted pairs can be resoled for years.",
-   "search": "https://www.vinted.pl/catalog?search_text=suede+chukka+boots+41&price_to=600&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=suede+chukka+boots+41&price_to=600&order=relevance",
+   "vibe": "Workwear"
   },
   {
    "id": "idea-ecru-aran",
@@ -66,7 +71,8 @@
    "dress": 1,
    "price": 400,
    "why": "A thick, textured knit for weekends at home. Ecru looks great with your selvedge denim, olive trousers and the khaki Cossack jacket. Pure wool lasts decades and vintage ones are cheap on Vinted.",
-   "search": "https://www.vinted.pl/catalog?search_text=aran+jumper+wool+cream&price_to=450&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=aran+jumper+wool+cream&price_to=450&order=relevance",
+   "vibe": "Workwear"
   },
   {
    "id": "idea-navy-sportcoat",
@@ -77,7 +83,8 @@
    "dress": 3,
    "price": 700,
    "why": "Makes any shirt and trousers office-ready, and you can wear it with a T-shirt too. Your tie and pocket square have nothing to go with yet. This is over budget new, but often appears on Vinted for around 500 to 700 zł.",
-   "search": "https://www.vinted.pl/catalog?search_text=suitsupply+havana+navy+46&price_to=800&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=suitsupply+havana+navy+46&price_to=800&order=relevance",
+   "vibe": "Tailoring"
   },
   {
    "id": "idea-chore-jacket",
@@ -88,7 +95,8 @@
    "dress": 1,
    "price": 450,
    "why": "A light jacket between your canvas Cossack and the heavy overcoats. Throw it over a T-shirt or turtleneck. French workwear brands are well made and easy to find secondhand.",
-   "search": "https://www.vinted.pl/catalog?search_text=chore+jacket+corduroy+brown&price_to=500&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=chore+jacket+corduroy+brown&price_to=500&order=relevance",
+   "vibe": "Workwear"
   },
   {
    "id": "idea-white-sneakers",
@@ -99,7 +107,200 @@
    "dress": 1,
    "price": 400,
    "why": "Your only sneakers are blue. White ones go with everything casual you own, from jeans and chinos to linen trousers in summer.",
-   "search": "https://www.vinted.pl/catalog?search_text=white+leather+sneakers+41&price_to=450&order=relevance"
+   "search": "https://www.vinted.pl/catalog?search_text=white+leather+sneakers+41&price_to=450&order=relevance",
+   "vibe": "Casual"
+  },
+  {
+   "id": "idea-white-oxford",
+   "name": "White oxford button-down shirt",
+   "brand": "Kamakura, J.Crew, Brooks Brothers",
+   "type": "shirt",
+   "color": "white",
+   "dress": 2,
+   "price": 200,
+   "vibe": "Ivy",
+   "why": "The white twin of the blue oxford. Brightens dark knits and goes under every jacket. Look for a soft collar roll and thick oxford cloth.",
+   "search": "https://www.vinted.pl/catalog?search_text=oxford+shirt+white+button+down+S&price_to=250&order=relevance"
+  },
+  {
+   "id": "idea-grey-crew",
+   "name": "Grey Shetland crewneck",
+   "brand": "Jamieson's, Harley of Scotland, J.Crew",
+   "type": "knit",
+   "color": "grey",
+   "dress": 2,
+   "price": 400,
+   "vibe": "Ivy",
+   "why": "Grey is the easiest knit colour after navy. Shetland wool is slightly hairy and very warm, and it gets better with age.",
+   "search": "https://www.vinted.pl/catalog?search_text=shetland+jumper+grey+S&price_to=450&order=relevance"
+  },
+  {
+   "id": "idea-camel-cardigan",
+   "name": "Camel or brown cardigan",
+   "brand": "Johnstons of Elgin, Drake's, vintage",
+   "type": "knit",
+   "color": "camel",
+   "dress": 2,
+   "price": 450,
+   "vibe": "Earth tones",
+   "why": "A cardigan is a soft jacket. It works over a T-shirt at home and over a shirt at the office, and camel goes with all your trousers.",
+   "search": "https://www.vinted.pl/catalog?search_text=cardigan+wool+camel+men&price_to=500&order=relevance"
+  },
+  {
+   "id": "idea-navy-merino-polo",
+   "name": "Navy knitted polo",
+   "brand": "Sunspel, Scott & Charters, John Smedley",
+   "type": "knit",
+   "color": "navy",
+   "dress": 2,
+   "price": 350,
+   "vibe": "Smart casual",
+   "why": "Smarter than a T-shirt, easier than a shirt. Fine merino feels good on the skin and does not need ironing.",
+   "search": "https://www.vinted.pl/catalog?search_text=john+smedley+polo+navy+S&price_to=400&order=relevance"
+  },
+  {
+   "id": "idea-cream-tee",
+   "name": "Heavyweight ecru T-shirt",
+   "brand": "Timecatcher, Buck Mason, Lady White Co.",
+   "type": "tee",
+   "color": "ecru",
+   "dress": 1,
+   "price": 150,
+   "vibe": "Workwear",
+   "why": "Ecru is softer than bright white and looks great with your olive, brown and navy pieces. Heavy cotton holds its shape.",
+   "search": "https://www.vinted.pl/catalog?search_text=heavyweight+t-shirt+ecru&price_to=200&order=relevance"
+  },
+  {
+   "id": "idea-navy-tee",
+   "name": "Navy T-shirt",
+   "brand": "Buck Mason, Sunspel, Uniqlo U",
+   "type": "tee",
+   "color": "navy",
+   "dress": 1,
+   "price": 120,
+   "vibe": "Casual",
+   "why": "You have black, white, olive and green, but no navy T-shirt. Navy works with every trouser colour you own.",
+   "search": "https://www.vinted.pl/catalog?search_text=t-shirt+navy+heavyweight+S&price_to=150&order=relevance"
+  },
+  {
+   "id": "idea-brown-cords",
+   "name": "Brown corduroy trousers, relaxed",
+   "brand": "Polo Ralph Lauren, J.Crew, Drake's",
+   "type": "trousers",
+   "color": "brown",
+   "dress": 2,
+   "price": 350,
+   "vibe": "Ivy",
+   "why": "Corduroy is warm and textured, perfect for autumn and winter. Pair it with your navy and grey knits.",
+   "search": "https://www.vinted.pl/catalog?search_text=corduroy+trousers+brown+W30&price_to=400&order=relevance"
+  },
+  {
+   "id": "idea-fatigue-pants",
+   "name": "Olive fatigue pants",
+   "brand": "Timecatcher, Orslow, vintage army",
+   "type": "trousers",
+   "color": "olive",
+   "dress": 1,
+   "price": 350,
+   "vibe": "Workwear",
+   "why": "Relaxed, durable and full of character. They go with all your T-shirts and both turtlenecks.",
+   "search": "https://www.vinted.pl/catalog?search_text=fatigue+pants+olive+W30&price_to=400&order=relevance"
+  },
+  {
+   "id": "idea-wide-navy-trousers",
+   "name": "Navy wool trousers, pleated and wide",
+   "brand": "Suitsupply, Dorota Szyje, Pini Parma",
+   "type": "trousers",
+   "color": "navy",
+   "dress": 3,
+   "price": 550,
+   "vibe": "Tailoring",
+   "why": "A smarter navy than your deck pants. Navy wool goes with every shirt and knit you own and works at the office.",
+   "search": "https://www.vinted.pl/catalog?search_text=pleated+wool+trousers+navy+W30&price_to=600&order=relevance"
+  },
+  {
+   "id": "idea-dark-brown-loafers",
+   "name": "Dark brown leather penny loafers",
+   "brand": "Meermin, G.H. Bass, Loake",
+   "type": "shoes",
+   "color": "brown",
+   "dress": 2,
+   "price": 500,
+   "vibe": "Ivy",
+   "why": "A smooth leather version of your suede loafers, smarter for the office and easy to polish. Meermin and Loake are well made for the price.",
+   "search": "https://www.vinted.pl/catalog?search_text=penny+loafers+brown+leather+41&price_to=550&order=relevance"
+  },
+  {
+   "id": "idea-derby",
+   "name": "Brown leather derby shoes",
+   "brand": "Meermin, Loake, Grenson",
+   "type": "shoes",
+   "color": "brown",
+   "dress": 3,
+   "price": 550,
+   "vibe": "Tailoring",
+   "why": "A sturdy lace-up that works with suits, flannels and even jeans. A good derby can be resoled for years.",
+   "search": "https://www.vinted.pl/catalog?search_text=derby+shoes+brown+leather+41&price_to=600&order=relevance"
+  },
+  {
+   "id": "idea-chelsea",
+   "name": "Dark brown suede Chelsea boots",
+   "brand": "Meermin, Astorflex, Thursday",
+   "type": "shoes",
+   "color": "brown",
+   "dress": 2,
+   "price": 550,
+   "vibe": "Smart casual",
+   "why": "Boots without laces that go on in seconds. They look smart with wool trousers and relaxed with jeans.",
+   "search": "https://www.vinted.pl/catalog?search_text=chelsea+boots+suede+brown+41&price_to=600&order=relevance"
+  },
+  {
+   "id": "idea-overshirt",
+   "name": "Wool overshirt",
+   "brand": "Portuguese Flannel, Universal Works, Arket",
+   "type": "outer",
+   "color": "olive",
+   "dress": 1,
+   "price": 350,
+   "vibe": "Workwear",
+   "why": "A thick shirt you wear as a light jacket. Good for spring and autumn days that are too warm for a coat.",
+   "search": "https://www.vinted.pl/catalog?search_text=overshirt+wool+olive+S&price_to=400&order=relevance"
+  },
+  {
+   "id": "idea-harrington",
+   "name": "Harrington jacket",
+   "brand": "Baracuta, Fred Perry, vintage",
+   "type": "outer",
+   "color": "navy",
+   "dress": 1,
+   "price": 450,
+   "vibe": "Casual",
+   "why": "A light, classic spring jacket. Navy goes over everything casual, and the tartan lining is a nice detail.",
+   "search": "https://www.vinted.pl/catalog?search_text=harrington+jacket+navy&price_to=500&order=relevance"
+  },
+  {
+   "id": "idea-wool-scarf",
+   "name": "Lambswool scarf",
+   "brand": "Johnstons of Elgin, Begg & Co, vintage",
+   "type": "acc",
+   "color": "brown",
+   "dress": 1,
+   "price": 200,
+   "vibe": "Earth tones",
+   "why": "The cheapest way into Johnstons of Elgin. A brown or grey scarf finishes both your overcoats.",
+   "search": "https://www.vinted.pl/catalog?search_text=johnstons+of+elgin+scarf&price_to=250&order=relevance"
+  },
+  {
+   "id": "idea-belt",
+   "name": "Brown leather belt",
+   "brand": "Wildleather, Anderson's, vintage",
+   "type": "acc",
+   "color": "brown",
+   "dress": 2,
+   "price": 200,
+   "vibe": "Ivy",
+   "why": "A good belt matches your brown loafers and lasts decades. Polish makers like Wildleather make them by hand.",
+   "search": "https://www.vinted.pl/catalog?search_text=sk%C3%B3rzany+pasek+br%C4%85zowy&price_to=250&order=relevance"
   }
  ]
 }

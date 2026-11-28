@@ -1,6 +1,11 @@
 {
- "version": "1.0.23",
+ "version": "1.0.24",
  "notes": [
+  {
+   "version": "1.0.24",
+   "date": "2026-11-28",
+   "text": "Lookbook with 24 outfits, style quiz, 25 ideas and a new Learn tab"
+  },
   {
    "version": "1.0.23",
    "date": "2026-11-28",
@@ -95,11 +100,6 @@
    "version": "1.0.5",
    "date": "2026-10-03",
    "text": "Added 5 Timecatcher T-shirts from order TC9338"
-  },
-  {
-   "version": "1.0.4",
-   "date": "2026-10-03",
-   "text": "Added Timecatcher 1966 selvedge denim jeans"
   }
  ],
  "date": "2026-11-28"

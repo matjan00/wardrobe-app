@@ -1,0 +1,935 @@
+{
+ "version": 1,
+ "looks": [
+  {
+   "id": "navy-brown-classic",
+   "name": "Navy and brown classic",
+   "vibe": "Ivy",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "navy"
+     ],
+     "desc": "Navy crewneck"
+    },
+    {
+     "type": "shirt",
+     "colors": [
+      "light blue",
+      "white"
+     ],
+     "desc": "Blue oxford shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey",
+      "charcoal"
+     ],
+     "desc": "Grey flannel trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Brown suede loafers"
+    }
+   ],
+   "why": "The most reliable smart casual combination there is. Navy, grey and brown are all quiet colours, so texture does the work: soft wool, crisp oxford, napped suede."
+  },
+  {
+   "id": "turtleneck-olive",
+   "name": "Brown turtleneck, olive trousers",
+   "vibe": "Earth tones",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Brown merino turtleneck"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "olive"
+     ],
+     "desc": "Olive cotton trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "beige"
+     ],
+     "desc": "Brown or beige suede shoes"
+    },
+    {
+     "type": "outer",
+     "colors": [
+      "navy",
+      "grey"
+     ],
+     "desc": "Wool overcoat"
+    }
+   ],
+   "why": "Earth tones sit next to each other on the colour wheel, so they always agree. The overcoat adds a cool colour on top for contrast."
+  },
+  {
+   "id": "black-turtleneck-grey",
+   "name": "Black turtleneck and grey coat",
+   "vibe": "Minimal",
+   "dress": 3,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "black"
+     ],
+     "desc": "Black turtleneck"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey",
+      "charcoal",
+      "brown"
+     ],
+     "desc": "Grey or brown wool trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "black"
+     ],
+     "desc": "Black loafers"
+    },
+    {
+     "type": "outer",
+     "colors": [
+      "grey"
+     ],
+     "desc": "Grey herringbone coat"
+    }
+   ],
+   "why": "A cleaner, more city look. Black and grey stay calm, and herringbone gives the coat depth without adding colour."
+  },
+  {
+   "id": "denim-tee-cossack",
+   "name": "Workwear weekend",
+   "vibe": "Workwear",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "tee",
+     "colors": [
+      "white",
+      "ecru"
+     ],
+     "desc": "Heavy white T-shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "indigo"
+     ],
+     "desc": "Selvedge jeans"
+    },
+    {
+     "type": "outer",
+     "colors": [
+      "khaki",
+      "brown"
+     ],
+     "desc": "Canvas work jacket"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "beige",
+      "white"
+     ],
+     "desc": "Suede shoes or sneakers"
+    }
+   ],
+   "why": "Workwear is made of sturdy cotton that ages well. A thick white T-shirt keeps it clean, and the canvas jacket gives it shape."
+  },
+  {
+   "id": "deck-pants-stripe",
+   "name": "Deck pants and stripes",
+   "vibe": "Vintage",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "shirt",
+     "colors": [
+      "light blue",
+      "white"
+     ],
+     "desc": "Striped or blue shirt, sleeves rolled"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "navy"
+     ],
+     "desc": "Navy deck pants"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "beige"
+     ],
+     "desc": "Suede loafers"
+    }
+   ],
+   "why": "Navy and light blue is a nautical classic. Rolled sleeves and loafers without socks keep it relaxed for warm days."
+  },
+  {
+   "id": "linen-summer",
+   "name": "Linen summer",
+   "vibe": "Summer",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "shirt",
+     "colors": [
+      "sand",
+      "ecru",
+      "white",
+      "beige"
+     ],
+     "desc": "Sand linen shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Dark brown linen trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "beige"
+     ],
+     "desc": "Suede loafers, no socks"
+    }
+   ],
+   "why": "Linen breathes and wrinkles, and that is part of the charm. A light shirt over dark trousers keeps the look grounded."
+  },
+  {
+   "id": "green-linen-ecru",
+   "name": "Green shirt, light trousers",
+   "vibe": "Summer",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "shirt",
+     "colors": [
+      "green",
+      "olive"
+     ],
+     "desc": "Green linen shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "stone",
+      "khaki",
+      "beige",
+      "ecru"
+     ],
+     "desc": "Stone chinos"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "white"
+     ],
+     "desc": "Brown loafers or white sneakers"
+    }
+   ],
+   "why": "One stronger colour with neutrals around it. Green and stone together look natural, like something you find outdoors."
+  },
+  {
+   "id": "aubergine-grey",
+   "name": "Aubergine and charcoal",
+   "vibe": "Smart casual",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "shirt",
+     "colors": [
+      "aubergine",
+      "burgundy"
+     ],
+     "desc": "Aubergine linen shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey",
+      "charcoal"
+     ],
+     "desc": "Charcoal trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "black",
+      "brown"
+     ],
+     "desc": "Dark loafers"
+    }
+   ],
+   "why": "Deep colours like aubergine look rich next to grey. Keeping everything else dark makes the shirt the one point of interest."
+  },
+  {
+   "id": "office-tie",
+   "name": "Office day with a tie",
+   "vibe": "Tailoring",
+   "dress": 3,
+   "pieces": [
+    {
+     "type": "outer",
+     "colors": [
+      "navy"
+     ],
+     "desc": "Navy sport coat"
+    },
+    {
+     "type": "shirt",
+     "colors": [
+      "light blue",
+      "white"
+     ],
+     "desc": "Light blue shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey",
+      "charcoal"
+     ],
+     "desc": "Grey wool trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "black"
+     ],
+     "desc": "Brown loafers"
+    },
+    {
+     "type": "acc",
+     "colors": [
+      "grey",
+      "silver"
+     ],
+     "desc": "Silver grenadine tie"
+    }
+   ],
+   "why": "Navy jacket, blue shirt and grey trousers is the base of business dress. The grenadine tie has texture, so it feels relaxed rather than corporate."
+  },
+  {
+   "id": "office-no-tie",
+   "name": "Office day, no tie",
+   "vibe": "Smart casual",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "navy",
+      "brown",
+      "grey"
+     ],
+     "desc": "Fine merino knit"
+    },
+    {
+     "type": "shirt",
+     "colors": [
+      "white",
+      "light blue"
+     ],
+     "desc": "Oxford shirt, collar out"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "olive",
+      "brown",
+      "grey"
+     ],
+     "desc": "Wool or cotton trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Brown loafers"
+    }
+   ],
+   "why": "A knit over a shirt is smarter than a shirt alone but softer than a jacket. Perfect for business casual once or twice a month."
+  },
+  {
+   "id": "aran-denim",
+   "name": "Aran and denim",
+   "vibe": "Weekend",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "ecru",
+      "cream"
+     ],
+     "desc": "Cream Aran jumper"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "indigo"
+     ],
+     "desc": "Dark jeans"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Brown suede boots"
+    }
+   ],
+   "why": "A thick cable knit is made for cold weekends. Cream softens the dark denim, and boots match the chunky texture."
+  },
+  {
+   "id": "chore-tee",
+   "name": "Chore jacket and tee",
+   "vibe": "Workwear",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "outer",
+     "colors": [
+      "brown",
+      "navy"
+     ],
+     "desc": "Corduroy chore jacket"
+    },
+    {
+     "type": "tee",
+     "colors": [
+      "white",
+      "olive",
+      "black"
+     ],
+     "desc": "Heavy T-shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "olive",
+      "khaki",
+      "stone",
+      "indigo"
+     ],
+     "desc": "Cotton trousers or jeans"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "white",
+      "brown"
+     ],
+     "desc": "Sneakers or suede shoes"
+    }
+   ],
+   "why": "The French work jacket is the easiest layer there is. It goes over a T-shirt in spring and over a knit in autumn."
+  },
+  {
+   "id": "tonal-brown",
+   "name": "All brown, different textures",
+   "vibe": "Earth tones",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "brown",
+      "tan",
+      "camel"
+     ],
+     "desc": "Brown knit"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Brown wool trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "beige"
+     ],
+     "desc": "Suede shoes"
+    },
+    {
+     "type": "outer",
+     "colors": [
+      "camel",
+      "brown",
+      "grey"
+     ],
+     "desc": "Coat"
+    }
+   ],
+   "why": "A tonal outfit uses one colour in different shades. It works when the fabrics differ: knit, flannel and suede all catch the light in their own way."
+  },
+  {
+   "id": "grey-navy-coat",
+   "name": "Grey and navy layers",
+   "vibe": "Tailoring",
+   "dress": 3,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "grey",
+      "navy"
+     ],
+     "desc": "Grey crewneck"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey",
+      "charcoal",
+      "navy"
+     ],
+     "desc": "Grey flannels"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "black",
+      "brown"
+     ],
+     "desc": "Loafers"
+    },
+    {
+     "type": "outer",
+     "colors": [
+      "navy"
+     ],
+     "desc": "Navy overcoat"
+    }
+   ],
+   "why": "Shades of grey and navy are the colours of classic winter tailoring. Easy to wear and impossible to get wrong."
+  },
+  {
+   "id": "olive-tee-white",
+   "name": "Olive and white",
+   "vibe": "Casual",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "tee",
+     "colors": [
+      "olive",
+      "green"
+     ],
+     "desc": "Olive T-shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "stone",
+      "khaki",
+      "indigo"
+     ],
+     "desc": "Light chinos or jeans"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "white",
+      "blue"
+     ],
+     "desc": "Sneakers"
+    }
+   ],
+   "why": "Olive is a military colour that works as a neutral. With light trousers and sneakers it looks relaxed but put together."
+  },
+  {
+   "id": "polo-knit",
+   "name": "Long-sleeve polo",
+   "vibe": "Smart casual",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "shirt",
+     "colors": [
+      "beige",
+      "ecru",
+      "navy"
+     ],
+     "desc": "Knitted long-sleeve polo"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "brown",
+      "grey",
+      "olive"
+     ],
+     "desc": "Pleated wool trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "beige"
+     ],
+     "desc": "Suede loafers"
+    }
+   ],
+   "why": "A knitted polo sits between a shirt and a jumper. With pleated trousers it gives a 1950s, slightly Italian look."
+  },
+  {
+   "id": "black-tee-wool",
+   "name": "Black tee, smart trousers",
+   "vibe": "Minimal",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "tee",
+     "colors": [
+      "black"
+     ],
+     "desc": "Heavy black T-shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey",
+      "charcoal",
+      "brown"
+     ],
+     "desc": "Wool trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "black"
+     ],
+     "desc": "Black loafers"
+    },
+    {
+     "type": "outer",
+     "colors": [
+      "grey",
+      "navy"
+     ],
+     "desc": "Overcoat"
+    }
+   ],
+   "why": "A T-shirt with tailored trousers and a good coat is a simple modern mix. The heavier the T-shirt, the smarter it looks."
+  },
+  {
+   "id": "blue-sneakers",
+   "name": "Casual blue",
+   "vibe": "Casual",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "tee",
+     "colors": [
+      "white",
+      "ecru"
+     ],
+     "desc": "White T-shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "navy",
+      "indigo",
+      "stone"
+     ],
+     "desc": "Navy or light trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "blue",
+      "white"
+     ],
+     "desc": "Blue sneakers"
+    }
+   ],
+   "why": "Repeating one colour, like blue sneakers with navy trousers, ties an outfit together without effort."
+  },
+  {
+   "id": "flannel-oxford-boots",
+   "name": "Oxford, flannel and boots",
+   "vibe": "Ivy",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "shirt",
+     "colors": [
+      "light blue",
+      "white"
+     ],
+     "desc": "Oxford button-down"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey"
+     ],
+     "desc": "Grey flannels"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Brown suede chukkas"
+    },
+    {
+     "type": "outer",
+     "colors": [
+      "khaki",
+      "brown",
+      "navy"
+     ],
+     "desc": "Casual jacket"
+    }
+   ],
+   "why": "Boots dress grey flannels down, and a button-down collar is the relaxed version of a dress shirt. Very ivy league."
+  },
+  {
+   "id": "stripe-navy-knit",
+   "name": "Stripes under navy",
+   "vibe": "Ivy",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "knit",
+     "colors": [
+      "navy"
+     ],
+     "desc": "Navy crewneck"
+    },
+    {
+     "type": "shirt",
+     "colors": [
+      "light blue",
+      "white"
+     ],
+     "desc": "Striped shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "stone",
+      "khaki",
+      "olive"
+     ],
+     "desc": "Light chinos"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "beige"
+     ],
+     "desc": "Loafers"
+    }
+   ],
+   "why": "A striped collar peeking out of a navy jumper is a small detail that adds life. Light chinos keep it from looking too serious."
+  },
+  {
+   "id": "earthy-layers",
+   "name": "Earthy autumn layers",
+   "vibe": "Earth tones",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "tee",
+     "colors": [
+      "olive",
+      "ecru",
+      "white"
+     ],
+     "desc": "T-shirt"
+    },
+    {
+     "type": "knit",
+     "colors": [
+      "brown",
+      "ecru"
+     ],
+     "desc": "Chunky knit"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "olive",
+      "brown",
+      "indigo"
+     ],
+     "desc": "Olive trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown"
+     ],
+     "desc": "Suede boots"
+    }
+   ],
+   "why": "Layering a T-shirt, a knit and a jacket lets you adjust through the day. Keeping all layers earthy makes it look planned."
+  },
+  {
+   "id": "pocket-square",
+   "name": "Jacket with pocket square",
+   "vibe": "Tailoring",
+   "dress": 3,
+   "pieces": [
+    {
+     "type": "outer",
+     "colors": [
+      "navy",
+      "brown"
+     ],
+     "desc": "Sport coat"
+    },
+    {
+     "type": "knit",
+     "colors": [
+      "black",
+      "brown",
+      "navy"
+     ],
+     "desc": "Turtleneck"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "grey",
+      "charcoal",
+      "brown"
+     ],
+     "desc": "Wool trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "black"
+     ],
+     "desc": "Loafers"
+    },
+    {
+     "type": "acc",
+     "colors": [
+      "white"
+     ],
+     "desc": "White linen pocket square"
+    }
+   ],
+   "why": "A turtleneck under a jacket is smart without a tie. A simple white pocket square, folded flat, adds a finishing touch."
+  },
+  {
+   "id": "beige-shoes",
+   "name": "Light shoes, dark trousers",
+   "vibe": "Summer",
+   "dress": 2,
+   "pieces": [
+    {
+     "type": "tee",
+     "colors": [
+      "white",
+      "black"
+     ],
+     "desc": "T-shirt"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "brown",
+      "navy",
+      "charcoal"
+     ],
+     "desc": "Dark trousers"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "beige"
+     ],
+     "desc": "Beige suede shoes"
+    }
+   ],
+   "why": "Light suede shoes lift dark trousers and feel summery. A simple T-shirt keeps the focus on the contrast."
+  },
+  {
+   "id": "cossack-turtleneck",
+   "name": "Canvas jacket and turtleneck",
+   "vibe": "Vintage",
+   "dress": 1,
+   "pieces": [
+    {
+     "type": "outer",
+     "colors": [
+      "khaki"
+     ],
+     "desc": "Khaki canvas jacket"
+    },
+    {
+     "type": "knit",
+     "colors": [
+      "black",
+      "brown"
+     ],
+     "desc": "Turtleneck"
+    },
+    {
+     "type": "trousers",
+     "colors": [
+      "indigo",
+      "navy",
+      "olive"
+     ],
+     "desc": "Jeans or deck pants"
+    },
+    {
+     "type": "shoes",
+     "colors": [
+      "brown",
+      "black"
+     ],
+     "desc": "Loafers"
+    }
+   ],
+   "why": "Vintage workwear over a fine turtleneck mixes rough and refined. That contrast is what makes it interesting."
+  }
+ ]
+}

@@ -133,6 +133,22 @@ h1{font-family:Fraunces,serif;font-weight:500;font-size:27px;margin:0}
 .banner span{flex:1}
 .banner button{border:0;border-radius:99px;height:36px;padding:0 14px;background:var(--on-accent);color:var(--accent);font-weight:600;cursor:pointer}
 .builder-pick{margin-top:12px}
+.have{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);display:inline-block;margin:0 4px 4px}
+.have.all{background:var(--good);color:var(--on-ink)}
+.look .vb{font-size:12px;color:var(--mute);margin:0 4px 4px}
+.og .miss{border:1.5px dashed var(--faint);background:none}
+.lp{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.lp .pic{width:56px;flex:none}
+.lp b{font-size:14px;font-weight:500;display:block}.lp small{font-size:12.5px;color:var(--mute)}
+.lp .mtag{color:var(--warn);font-weight:600}
+.lp a{color:var(--accent);font-weight:500}
+.lesson{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer;border:0;width:100%;text-align:left}
+.lesson b{font-size:14.5px;font-weight:500;display:block}.lesson small{font-size:12.5px;color:var(--mute)}
+.lesson .ck{margin-left:auto;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px}
+.lesson .ck.on{background:var(--good);border-color:var(--good);color:var(--on-ink)}
+.body p{font-size:14.5px;line-height:1.55;margin:0 0 10px}.body ul{margin:0 0 10px;padding-left:20px}.body li{font-size:14.5px;line-height:1.5;margin-bottom:6px}
+.qz{margin-bottom:14px}.qz h3{font-size:14px;font-weight:600;margin:0 0 8px}.qz .chips{flex-wrap:wrap;overflow:visible}
+.prof{display:flex;gap:10px;align-items:center}.prof div{flex:1;font-size:13.5px;line-height:1.4}
 .savebar{position:sticky;bottom:-24px;background:var(--bg);padding:10px 0 4px;margin-top:8px}
 </style>
 </head>
@@ -150,7 +166,14 @@ h1{font-family:Fraunces,serif;font-weight:500;font-size:27px;margin:0}
 
  <section class="view" id="v-outfits">
   <div class="top"><div><h1>Outfits</h1><p class="sub" id="outfitSub"></p></div><button class="add" data-act="newOutfit">+ New</button></div>
-  <div class="looks" id="looks"></div>
+  <div class="seg" id="oSeg" style="margin-bottom:12px"><button data-o="mine" class="on">My outfits</button><button data-o="book">Lookbook</button></div>
+  <div id="oMine"><div class="looks" id="looks"></div></div>
+  <div id="oBook" hidden><div class="chips" id="bookChips"></div><div class="looks" id="book"></div></div>
+ </section>
+
+ <section class="view" id="v-learn">
+  <div class="top"><div><h1>Learn</h1><p class="sub" id="learnSub">Short lessons on clothes, fabrics and brands.</p></div></div>
+  <div id="learn"></div>
  </section>
 
  <section class="view" id="v-ideas">
@@ -163,13 +186,14 @@ h1{font-family:Fraunces,serif;font-weight:500;font-size:27px;margin:0}
  <button data-v="closet" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2-2M12 6v1.5L3 15h18l-9-7.5"/><path d="M4 15v4h16v-4"/></svg>Closet</button>
  <button data-v="outfits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Outfits</button>
  <button data-v="ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas<span class="dot" id="ideaDot" style="right:calc(50% - 22px)"></span></button>
+ <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Learn</button>
 </div></nav>
 
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_VERSION='1.0.23';
+const APP_VERSION='1.0.24';
 const KEY='wardrobe-db-v3',OLDKEY='wardrobe-db-v2';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -197,7 +221,8 @@ let db={items:[],outfits:[],wishlist:[],feedback:{},seen:[],settings:{},sync:{}}
 /* every saved record gets a change time, so two devices can merge (newest change wins; deletions too) */
 let importing=false;
 function records(){const r={};for(const i of db.items)r['i:'+i.id]=i;for(const o of db.outfits)r['o:'+o.id]=o;for(const w of db.wishlist)r['w:'+w.id]=w;
-  for(const [k,v] of Object.entries(db.feedback||{}))r['f:'+k]=v;return r}
+  for(const [k,v] of Object.entries(db.feedback||{}))r['f:'+k]=v;
+  if(db.profile)r['p:profile']=db.profile;for(const k of Object.keys(db.read||{}))r['r:'+k]=1;return r}
 const recHash=x=>{if(x==null)return '';const {imgEdited,typeSet,...y}=typeof x==='object'?x:{v:x};return JSON.stringify(y)};
 function stampAll(){db.stamp=db.stamp||{};db.hash=db.hash||{};db.gone=db.gone||{};const now=Date.now(),r=records();
   for(const [k,v] of Object.entries(r)){const h=recHash(v);if(db.hash[k]!==h){db.hash[k]=h;db.stamp[k]=importing&&!(k in db.stamp)?0:importing?db.stamp[k]:now;delete db.gone[k]}}
@@ -241,7 +266,7 @@ function picHTML(x){const u=srcOf(x&&x.img);if(u)return `<div class="pic ${isPho
   if(x&&COLOURS[x.color])return `<div class="pic"><span class="sw" style="background:${COLOURS[x.color]}"></span></div>`;return `<div class="pic">${NOPIC}</div>`}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
 function openSheet(html){$('sheet').innerHTML=`<button class="close" data-act="close" aria-label="Close">${XICON}</button>`+html;$('sheetBg').classList.add('on');$('sheet').scrollTop=0}
-function closeSheet(){$('sheetBg').classList.remove('on')}
+function closeSheet(){$('sheetBg').classList.remove('on');Q=null}
 $('sheetBg').addEventListener('click',e=>{if(e.target===$('sheetBg'))closeSheet()});
 
 /* ===== pairing rules =====
@@ -395,14 +420,15 @@ let IDEAS=[],showHidden=false;
 const FB={like:'Liked',no:'Not for me',have:'Have similar'};
 function renderIdeas(){
   const fb=db.feedback||{},have=BASICS.map(([l,f])=>[l,db.items.some(f)]),missing=have.filter(x=>!x[1]).length;
-  const list=IDEAS.map(x=>({...x,n:goesWith({...x,id:'__x'})})).sort((a,b)=>(b.n??-1)-(a.n??-1));
+  const list=IDEAS.map(x=>({...x,n:goesWith({...x,id:'__x'}),s:taste(x)})).sort((a,b)=>(b.s-a.s)||((b.n??-1)-(a.n??-1)));
   const fresh=list.filter(x=>!fb[x.id]),hidden=list.filter(x=>fb[x.id]==='no'||fb[x.id]==='have');
   const card=x=>`<div class="idea"><div class="head">${picHTML(x)}<div><h3>${esc(x.name)}</h3><div class="meta">${esc(x.brand||'')}${x.price?` · around ${money(x.price)}`:''}</div>
     ${x.n!=null?`<span class="badge ${x.n>=8?'hi':''}">+${x.n} new outfit${x.n===1?'':'s'}</span>`:''}</div></div>
-    <p>${esc(x.why)}</p>
+    ${x.vibe?`<div class="meta" style="margin:0">${esc(x.vibe)}${x.s<0?' · has a colour you avoid':''}</div>`:''}<p><b>Why:</b> ${esc(x.why)}</p>
     <div class="acts">${x.search?`<a class="sm" href="${esc(x.search)}" target="_blank" rel="noopener">Search Vinted</a>`:''}${x.url?`<a class="sm" href="${esc(x.url)}" target="_blank" rel="noopener">Shop</a>`:''}</div>
     <div class="acts">${['like','no','have'].map(k=>`<button class="sm ${fb[x.id]===k?'on':''}" data-fb="${k}" data-id="${x.id}">${k==='like'?'♥ Like':FB[k]}</button>`).join('')}</div></div>`;
   $('ideas').innerHTML=`
+   <div class="card prof"><div>${db.profile?`<b>Your style:</b> ${esc([...(db.profile.vibes||[]),...(db.profile.likes||[]).map(c=>c)].join(', ')||'not set')}`:'Take the 1-minute style quiz so ideas and looks fit your taste.'}</div><button class="sm pri" style="flex:none" data-act="quiz">${db.profile?'Edit':'Start'}</button></div>
    <div class="sect"><span>Basics check</span><span>${missing?missing+' missing':'all there'}</span></div>
    <div class="card gaps">${have.map(([l,ok])=>`<div class="gap ${ok?'ok':'miss'}"><i>${ok?'✓':''}</i><span>${esc(l)}</span></div>`).join('')}</div>
    <div class="sect"><span>Ideas for you</span><span>${fresh.length}</span></div>
@@ -435,6 +461,76 @@ function saveWish(){const v=k=>$(k).value.trim();if(!v('wName')){$('wErr').textC
   db.wishlist.unshift({id:'w-'+uid(),name:v('wName'),type:v('wType'),price:v('wPrice')===''?null:+v('wPrice'),url:v('wUrl'),added:new Date().toISOString()});
   save();renderIdeas();queueSync();closeSheet();toast('Added to wishlist')}
 
+/* ===== style profile ===== */
+const VIBES=['Ivy','Workwear','Vintage','Tailoring','Smart casual','Earth tones','Minimal','Casual','Summer'];
+const QCOL=['navy','grey','brown','olive','ecru','white','black','light blue','green','burgundy','camel','beige'];
+function taste(x){const p=db.profile;if(!p)return 0;let s=0;if((p.vibes||[]).includes(x.vibe))s+=2;
+  const cols=x.colors||[x.color];if(cols.some(c=>(p.likes||[]).includes(c)))s+=1;if(cols.every(c=>(p.avoid||[]).includes(c)))s-=5;
+  if(p.dress&&x.dress&&Math.abs(+x.dress-+p.dress)>=2)s-=1;return s}
+let Q=null;
+function quiz(){Q=JSON.parse(JSON.stringify(db.profile||{vibes:[],likes:[],avoid:[],dress:2,fit:'relaxed'}));drawQuiz()}
+function drawQuiz(){const ch=(k,v,lab)=>`<button class="chip ${(Q[k]||[]).includes(v)?'on':''}" data-q="${k}" data-v="${esc(v)}">${esc(lab||v)}</button>`;
+  openSheet(`<h2>Your style</h2><div class="meta">Pick what feels like you. You can change it any time.</div>
+   <div class="qz"><h3>Styles you like</h3><div class="chips">${VIBES.map(v=>ch('vibes',v)).join('')}</div></div>
+   <div class="qz"><h3>Colours you love</h3><div class="chips">${QCOL.map(v=>ch('likes',v)).join('')}</div></div>
+   <div class="qz"><h3>Colours you avoid</h3><div class="chips">${QCOL.map(v=>ch('avoid',v)).join('')}</div></div>
+   <div class="qz"><h3>How dressed up, most days</h3><div class="seg">${[1,2,3].map(d=>`<button data-qd="${d}" class="${+Q.dress===d?'on':''}">${DRESS[d]}</button>`).join('')}</div></div>
+   <div class="qz"><h3>Trouser fit</h3><div class="seg">${['regular','relaxed','wide'].map(f=>`<button data-qf="${f}" class="${Q.fit===f?'on':''}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}</div></div>
+   <div class="btns"><button class="btn" data-act="saveQuiz">Save</button></div>`)}
+$('sheet').addEventListener('click',e=>{if(!Q)return;const c=e.target.closest('[data-q]'),d=e.target.closest('[data-qd]'),f=e.target.closest('[data-qf]');
+  if(c){const k=c.dataset.q,v=c.dataset.v,l=Q[k]=Q[k]||[];l.includes(v)?l.splice(l.indexOf(v),1):l.push(v);if(k!=='vibes'){const o=k==='likes'?'avoid':'likes';Q[o]=(Q[o]||[]).filter(x=>x!==v)}keep(drawQuiz)}
+  if(d){Q.dress=+d.dataset.qd;keep(drawQuiz)}if(f){Q.fit=f.dataset.qf;keep(drawQuiz)}});
+function saveQuiz(){db.profile=Q;Q=null;save();renderAll();queueSync();closeSheet();toast('Style saved. Ideas and looks now follow it.')}
+
+/* ===== lookbook =====
+   Outfit ideas from Claude (data/looks.json). Each piece is matched to your closet by type and colour;
+   anything you don't have shows as a dashed gap with a link to a matching idea or a Vinted search. */
+let LOOKS=[],bookF='all';
+const fitsType=(want,have)=>want===have||(want==='shirt'&&have==='shirt')||(want==='tee'&&have==='tee');
+function matchLook(l){const used=new Set();return l.pieces.map(p=>{const c=db.items.filter(i=>!used.has(i.id)&&fitsType(p.type,i.type)&&p.colors.includes(i.color))
+   .sort((a,b)=>Math.abs((+a.dress||2)-l.dress)-Math.abs((+b.dress||2)-l.dress))[0];if(c)used.add(c.id);return {...p,item:c||null}})}
+function lookCells(m){const cells=m.slice(0,6).map(p=>p.item?picHTML(p.item):`<div class="pic miss"><span class="sw" style="background:${COLOURS[p.colors[0]]||'#ccc'}"></span></div>`);while(cells.length<3)cells.push('<div class="pic"></div>');return `<div class="og">${cells.join('')}</div>`}
+function renderBook(){if(!$('book'))return;const all=LOOKS.map(l=>{const m=matchLook(l),own=m.filter(p=>p.item).length;return {...l,m,own,s:taste({vibe:l.vibe,colors:l.pieces.flatMap(p=>p.colors),dress:l.dress})}});
+  const vibes=[...new Set(LOOKS.map(l=>l.vibe))];
+  $('bookChips').innerHTML=[['all','All'],['now','Wear it now'],...vibes.map(v=>[v,v])].map(([k,n])=>`<button class="chip ${k===bookF?'on':''}" data-bf="${esc(k)}">${esc(n)}</button>`).join('');
+  const list=all.filter(l=>bookF==='all'||(bookF==='now'?l.own===l.m.length:l.vibe===bookF)).sort((a,b)=>(b.s-a.s)||(b.own/b.m.length-a.own/a.m.length));
+  $('book').innerHTML=list.length?list.map(l=>`<button class="look" data-look="${l.id}">${lookCells(l.m)}<div class="ln">${esc(l.name)}</div><div class="vb"><span class="have ${l.own===l.m.length?'all':''}">${l.own===l.m.length?'You have it all':l.own+' of '+l.m.length+' owned'}</span>${esc(l.vibe)}</div></button>`).join('')
+   :'<div class="empty">No looks here yet. Add more clothes and more will open up.</div>'}
+$('bookChips').onclick=e=>{const b=e.target.closest('[data-bf]');if(b){bookF=b.dataset.bf;renderBook()}};
+$('book').onclick=e=>{const b=e.target.closest('[data-look]');if(b)lookSheet(b.dataset.look)};
+$('oSeg').onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;[...$('oSeg').children].forEach(x=>x.classList.toggle('on',x===b));$('oMine').hidden=b.dataset.o!=='mine';$('oBook').hidden=b.dataset.o!=='book'};
+function ideaFor(p){return IDEAS.find(x=>x.type===p.type&&p.colors.includes(x.color))}
+function lookSheet(id){const l=LOOKS.find(x=>x.id===id);if(!l)return;const m=matchLook(l),all=m.every(p=>p.item);
+  openSheet(`<h2>${esc(l.name)}</h2><div class="meta">${esc(l.vibe)} · ${DRESS[l.dress]}</div>
+   ${lookCells(m)}
+   <div class="sect"><span>The pieces</span><span>${m.filter(p=>p.item).length} of ${m.length} owned</span></div>
+   ${m.map(p=>{const idea=!p.item&&ideaFor(p);const q='https://www.vinted.pl/catalog?search_text='+encodeURIComponent(p.desc);
+     return `<div class="lp">${p.item?picHTML(p.item):`<div class="pic miss"><span class="sw" style="background:${COLOURS[p.colors[0]]||'#ccc'}"></span></div>`}<div><b>${esc(p.desc)}</b><small>${p.item?'Yours: '+esc(p.item.name):`<span class="mtag">Missing.</span> ${idea?`<a href="${esc(idea.search)}" target="_blank" rel="noopener">See the ${esc(idea.name.toLowerCase())} idea</a>`:`<a href="${esc(q)}" target="_blank" rel="noopener">Search Vinted</a>`}`}</small></div></div>`}).join('')}
+   <div class="card" style="margin-top:8px"><p style="margin:0;font-size:14px;line-height:1.5"><b>Why it works:</b> ${esc(l.why)}</p></div>
+   ${all?`<div class="btns"><button class="btn" data-act="saveLook" data-id="${id}">Save to my outfits</button></div>`:`<div class="btns"><button class="btn sec" data-act="tryLook" data-id="${id}">Build it with what I have</button></div>`}`)}
+function lookItems(id){const l=LOOKS.find(x=>x.id===id),it={};for(const p of matchLook(l))if(p.item)it[slotOf(p.item.type)]=p.item.id;return [l,it]}
+function saveLook(id){const [l,items]=lookItems(id);db.outfits.unshift({id:'o-'+uid(),name:l.name,items});save();renderAll();queueSync();closeSheet();toast('Saved to your outfits')}
+function tryLook(id){const [l,items]=lookItems(id);B={id:null,name:l.name,items};bSlot='top';renderBuilder()}
+
+/* ===== learn ===== */
+let LEARN={lessons:[],brands:[]};
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function bodyHTML(lines){let h='',ul=false;for(const x of lines){if(x.startsWith('- ')){if(!ul){h+='<ul>';ul=true}h+='<li>'+md(x.slice(2))+'</li>'}else{if(ul){h+='</ul>';ul=false}h+='<p>'+md(x)+'</p>'}}return h+(ul?'</ul>':'')}
+function renderLearn(){if(!$('learn'))return;const rd=db.read||{},L=LEARN.lessons,done=L.filter(x=>rd[x.id]).length;
+  $('learnSub').textContent=L.length?`${done} of ${L.length} lessons read`:'Short lessons on clothes, fabrics and brands.';
+  const topics=[...new Set(L.map(x=>x.topic))];
+  $('learn').innerHTML=topics.map(t=>`<div class="sect"><span>${esc(t)}</span></div>${L.filter(x=>x.topic===t).map(x=>`<button class="lesson" data-lesson="${x.id}"><div><b>${esc(x.title)}</b><small>${x.mins} min read</small></div><span class="ck ${rd[x.id]?'on':''}">${rd[x.id]?'✓':''}</span></button>`).join('')}`).join('')+
+   `<div class="sect"><span>Brand guide</span><span>${LEARN.brands.length} brands</span></div>`+
+   LEARN.brands.map((b,i)=>`<button class="lesson" data-brand="${i}"><div><b>${esc(b.name)}</b><small>${esc(b.best)}</small></div></button>`).join('')}
+$('learn').onclick=e=>{const l=e.target.closest('[data-lesson]');if(l)return lessonSheet(l.dataset.lesson);const b=e.target.closest('[data-brand]');if(b)brandSheet(+b.dataset.brand)};
+function lessonSheet(id){const x=LEARN.lessons.find(l=>l.id===id);if(!x)return;db.read=db.read||{};
+  openSheet(`<h2>${esc(x.title)}</h2><div class="meta">${esc(x.topic)} · ${x.mins} min</div><div class="body">${bodyHTML(x.body)}</div>
+   <div class="btns"><button class="btn" data-act="readDone" data-id="${id}">${db.read[id]?'Read ✓':'Mark as read'}</button></div>`)}
+function brandSheet(i){const b=LEARN.brands[i];if(!b)return;const q='https://www.vinted.pl/catalog?search_text='+encodeURIComponent(b.name.split(' and ')[0]);
+  openSheet(`<h2>${esc(b.name)}</h2><div class="meta">${esc(b.country)} · ${esc(b.price)}</div>
+   <div class="body"><p><b>Best for:</b> ${esc(b.best)}</p><p><b>Delivery to Poland:</b> ${esc(b.ships)}</p><p><b>Tip:</b> ${esc(b.tip)}</p></div>
+   <div class="btns"><a class="btn sec" href="${esc(q)}" target="_blank" rel="noopener">See it on Vinted</a></div>`)}
+
 /* ===== sync and sharing with Claude =====
    With a GitHub key saved in Settings, the app keeps feedback.json in your private
    wardrobe-data repository up to date. Every device with the key reads it, merges it
@@ -449,6 +545,7 @@ function summary(){return {updated:new Date().toISOString(),app:APP_VERSION,
   wishlist:db.wishlist.map(w=>({name:w.name,brand:w.brand||'',type:w.type,price:w.price??null,url:w.url||'',from:w.from||null})),
   closet:db.items.map(i=>({id:i.id,name:i.name,brand:i.brand||'',type:i.type,color:i.color||'',style:DRESS[i.dress]||'',price:i.price??null,addedOnPhone:(i.id||'').startsWith('p-')})),
   outfits:db.outfits.map(o=>({name:o.name||autoName(o.items),pieces:Object.values(o.items).map(id=>(itemById(id)||{}).name).filter(Boolean)})),
+  profile:db.profile||null,lessonsRead:Object.keys(db.read||{}),
   state:{recs:records(),stamp:db.stamp||{},gone:db.gone||{}}}}
 function mergeState(st){if(!st||!st.recs)return false;const L=records(),ls=db.stamp||{},lg=db.gone||{},rs=st.stamp||{},rg=st.gone||{};let changed=false;
   const keys=new Set([...Object.keys(L),...Object.keys(st.recs),...Object.keys(lg),...Object.keys(rg)]);const out={},stamp={},gone={};
@@ -460,7 +557,8 @@ function mergeState(st){if(!st||!st.recs)return false;const L=records(),ls=db.st
   if(!changed)return false;
   const pick=(pre,arr)=>{const order=arr.map(x=>pre+x.id);for(const k of Object.keys(out))if(k.startsWith(pre)&&!order.includes(k))order.push(k);return order.filter(k=>k in out).map(k=>out[k])};
   db.items=pick('i:',db.items);db.outfits=pick('o:',db.outfits);db.wishlist=pick('w:',db.wishlist);
-  db.feedback={};for(const [k,v] of Object.entries(out))if(k.startsWith('f:'))db.feedback[k.slice(2)]=v;
+  db.feedback={};db.read={};for(const [k,v] of Object.entries(out)){if(k.startsWith('f:'))db.feedback[k.slice(2)]=v;if(k.startsWith('r:'))db.read[k.slice(2)]=1}
+  db.profile=out['p:profile']||null;
   db.seen=[...new Set([...(db.seen||[]),...Object.keys(gone).filter(k=>k.startsWith('i:')).map(k=>k.slice(2))])];
   db.stamp=stamp;db.gone=gone;db.hash={};for(const [k,v] of Object.entries(out))db.hash[k]=recHash(v);return true}
 async function doSync(){const s=db.sync;if(!s||!s.token)return;if(syncing){syncAgain=true;return}syncing=true;
@@ -501,14 +599,15 @@ function applyTheme(){const t=db.settings.theme;if(t)document.documentElement.da
 const ACT={close:closeSheet,settings:settingsSheet,addItem:()=>itemForm(),editItem:id=>itemForm(id),saveItem,delItem,newOutfit:()=>openBuilder(),outfitWith:id=>openBuilder(null,id),
  suggest:()=>suggest(false),saveOutfit,delOutfit,addWish:wishForm,saveWish,delWish:id=>{db.wishlist=db.wishlist.filter(w=>w.id!==id);save();renderIdeas();queueSync();closeSheet()},
  boughtWish:id=>{const w=db.wishlist.find(x=>x.id===id);db.wishlist=db.wishlist.filter(x=>x!==w);save();renderIdeas();queueSync();itemForm(null,{name:w.name,brand:w.brand,type:w.type||'shirt',color:w.color||'',dress:w.dress||2,price:w.price,url:w.url})},
- toggleHidden:()=>{showHidden=!showHidden;renderIdeas()},doUpdate:()=>applyUpdate(),checkUpd:()=>checkUpdate(true),export:exportBackup,
+ toggleHidden:()=>{showHidden=!showHidden;renderIdeas()},quiz,saveQuiz,saveLook,tryLook,
+ readDone:id=>{db.read=db.read||{};if(db.read[id])delete db.read[id];else db.read[id]=1;save();renderLearn();queueSync();closeSheet()},doUpdate:()=>applyUpdate(),checkUpd:()=>checkUpdate(true),export:exportBackup,
  saveSync:()=>{db.sync={...(db.sync||{}),token:$('sTok').value.trim(),repo:$('sRepo').value.trim()||'matjan00/wardrobe-data'};save();
    if(db.sync.token)pushSync().then(()=>{toast(syncState==='ok'?'Synced':"Couldn't sync. Check the key.");settingsSheet()});else{toast('Sharing is off');settingsSheet()}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.id)}});
 document.querySelector('.nav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v)};
 function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('.nav [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   if(v==='ideas'&&!db.ideasSeen){db.ideasSeen=true;save()}renderAll();window.scrollTo(0,0)}
-function renderAll(){renderCloset();renderOutfits();renderIdeas()}
+function renderAll(){renderCloset();renderOutfits();renderBook();renderIdeas();renderLearn()}
 
 /* ===== updates (same as before: version.json says what's out, Update switches over) ===== */
 let remoteVer=null,reloading=false;
@@ -539,7 +638,8 @@ async function boot(){
   if(idb){try{const all=await idbAll();for(const [k,b] of Object.entries(all))PH[k]=URL.createObjectURL(b)}catch(e){}}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   const get=async p=>{try{const r=await fetch(p,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}};
-  const [items,wish,ideas]=await Promise.all([get('data/items.json'),get('data/wishlist.json'),get('data/ideas.json')]);
+  const [items,wish,ideas,looks,learn]=await Promise.all([get('data/items.json'),get('data/wishlist.json'),get('data/ideas.json'),get('data/looks.json'),get('data/learn.json')]);
+  if(looks)LOOKS=looks.looks||[];if(learn)LEARN=learn;
   const seen=new Set(db.seen||[]);importing=true;
   if(items)for(const s of items.items.filter(i=>i.owned)){const cur=itemById(s.id);
     const base={type:s.type||guessType(s.cat,s.name),color:s.color||guessColour(s),dress:s.dress||2};
