@@ -1337,6 +1337,39 @@
    "estimated": true,
    "type": "acc",
    "dress": 3
+  },
+  {
+   "id": "havana-blazer-grey-brown-houndstooth",
+   "name": "Havana blazer, grey-brown houndstooth",
+   "brand": "Suitsupply",
+   "cat": "jacket",
+   "img": "img/havana-blazer-grey-brown-houndstooth.webp?v=fd7e7b",
+   "url": "",
+   "size": "46",
+   "sizes": {
+    "46": {
+     "length": 68,
+     "chest": 114,
+     "shoulder": 47
+    }
+   },
+   "color": "grey",
+   "notes": "cashmere-wool, unstructured, patch pockets; EU 46 / US 36",
+   "placeholder": false,
+   "type": "outer",
+   "dress": 2,
+   "owned": true,
+   "price": 350.0,
+   "bought": "",
+   "store": "Vinted",
+   "photo": {
+    "w": 580,
+    "h": 700,
+    "top": 0.0,
+    "hem": 0.9529,
+    "bottom": 0.9686
+   },
+   "estimated": true
   }
  ]
 }
