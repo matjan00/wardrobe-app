@@ -3,6 +3,18 @@
  "updated": "2026-11-28",
  "ideas": [
   {
+   "id": "idea-rmw-chelsea",
+   "name": "R.M. Williams Chelsea boots, brown suede or leather",
+   "brand": "R.M. Williams (Comfort Craftsman, Craftsman)",
+   "type": "shoes",
+   "color": "brown",
+   "dress": 2,
+   "price": 650,
+   "why": "You have no boots yet. A brown R.M. Williams Chelsea boot is made in Australia from one piece of leather, can be resoled, and goes with jeans, chinos, flannel trousers and your blazer. Size: R.M. Williams runs a little big, so take UK 6 or 6.5 G (insole about 25.5 to 26 cm).",
+   "search": "https://www.vinted.pl/catalog?search_text=r.m.+williams+chelsea&price_to=900&order=newest_first",
+   "vibe": "Smart casual"
+  },
+  {
    "id": "idea-oxford-blue",
    "name": "Blue oxford button-down shirt",
    "brand": "Kamakura, J.Crew or Ralph Lauren",

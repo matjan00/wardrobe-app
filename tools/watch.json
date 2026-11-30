@@ -1,0 +1,14 @@
+{
+ "_note": "Searches the Vinted Watch workflow runs every 3 days. Each watch refreshes the finds of one idea; new listings at or under 'notify_under' (PLN) open a GitHub issue, which GitHub emails to you.",
+ "watches": [
+  {
+   "idea": "idea-rmw-chelsea",
+   "queries": ["r.m. williams chelsea", "rm williams boots", "r.m. williams craftsman"],
+   "brand_contains": "williams",
+   "sizes": ["39", "39,5", "39.5", "40", "40,5", "40.5", "6", "6.5", "6,5"],
+   "max_price": 900,
+   "notify_under": 650,
+   "keep": 8
+  }
+ ]
+}

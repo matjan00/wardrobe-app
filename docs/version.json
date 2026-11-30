@@ -1,6 +1,11 @@
 {
- "version": "1.0.26",
+ "version": "1.0.27",
  "notes": [
+  {
+   "version": "1.0.27",
+   "date": "2026-11-30",
+   "text": "R.M. Williams Chelsea boots on your wishlist, with Vinted finds checked every 3 days"
+  },
   {
    "version": "1.0.26",
    "date": "2026-11-29",
@@ -95,12 +100,7 @@
    "version": "1.0.8",
    "date": "2026-10-12",
    "text": "Added 4 Massimo Dutti linen shirts and Zara linen trousers"
-  },
-  {
-   "version": "1.0.7",
-   "date": "2026-10-12",
-   "text": "Added ECCO Street Lite sneakers, blue"
   }
  ],
- "date": "2026-11-29"
+ "date": "2026-11-30"
 }

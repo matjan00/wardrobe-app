@@ -1,0 +1,32 @@
+name: Vinted watch
+on:
+  schedule:
+    - cron: '0 6 */3 * *'   # every 3 days, 7:00 Warsaw time
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Search Vinted
+        run: python3 tools/vinted_watch.py
+      - name: Publish if finds changed
+        run: |
+          if git diff --quiet docs/data/finds.json; then echo "No changes"; exit 0; fi
+          node tools/release.cjs "Fresh Vinted finds"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add docs tools/watch_seen.json
+          git commit -m "Refresh Vinted finds"
+          git push
+      - name: Email new deals as an issue
+        if: hashFiles('new_finds.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Nowe R.M. Williams na Vinted ($(date +%d.%m))" --body-file new_finds.md --assignee "${{ github.repository_owner }}"
