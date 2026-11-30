@@ -3,7 +3,7 @@
 For every watch in tools/watch.json: search vinted.pl, keep listings in the wanted sizes and price,
 replace that idea's finds with the cheapest ones, and write new_finds.md for listings that are new
 and at or under the notify price (the workflow turns that file into a GitHub issue = an email)."""
-import json, os, re, sys, time, urllib.parse, urllib.request, http.cookiejar
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, http.cookiejar
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 FINDS = os.path.join(ROOT, 'docs', 'data', 'finds.json')
@@ -30,15 +30,26 @@ def pln(p):
 
 def search(q, max_price):
     qs = urllib.parse.urlencode({'search_text': q, 'order': 'newest_first', 'per_page': 96, 'page': 1})
-    data = json.loads(get(f'{BASE}/api/v2/catalog/items?{qs}', js=True))
-    return data.get('items', [])
+    last = None
+    for path in ('/api/v2/catalog/items', '/web/api/core/catalog/items'):
+        try:
+            data = json.loads(get(f'{BASE}{path}?{qs}', js=True))
+            return data.get('items', [])
+        except urllib.error.HTTPError as e:
+            print(f'{path}: HTTP {e.code}')
+            last = e
+    raise last
 
 def norm(s):
     return re.sub(r'\s+', ' ', str(s or '')).strip().lower()
 
 def main():
     cfg = json.load(open(os.path.join(ROOT, 'tools', 'watch.json')))
-    get(BASE + '/')  # sets the anonymous session cookie the API needs
+    try:
+        get(BASE + '/')  # sets the anonymous session cookie the API needs
+    except urllib.error.HTTPError as e:
+        print('home page: HTTP', e.code)
+    print('cookies:', [c.name for c in jar])
     finds = json.load(open(FINDS))
     seen = json.load(open(SEEN)) if os.path.exists(SEEN) else {}
     new_lines = []
