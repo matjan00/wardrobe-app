@@ -1,6 +1,11 @@
 {
- "version": "1.0.27",
+ "version": "1.0.28",
  "notes": [
+  {
+   "version": "1.0.28",
+   "date": "2026-12-02",
+   "text": "R.M. Williams Chelsea boots moved from your wishlist to your closet"
+  },
   {
    "version": "1.0.27",
    "date": "2026-11-30",
@@ -95,12 +100,7 @@
    "version": "1.0.9",
    "date": "2026-10-12",
    "text": "Added J.Crew Irish linen striped shirt and 2 Reserved turtlenecks"
-  },
-  {
-   "version": "1.0.8",
-   "date": "2026-10-12",
-   "text": "Added 4 Massimo Dutti linen shirts and Zara linen trousers"
   }
  ],
- "date": "2026-11-30"
+ "date": "2026-12-02"
 }

@@ -1370,6 +1370,32 @@
     "bottom": 0.9686
    },
    "estimated": true
+  },
+  {
+   "id": "rmw-comfort-craftsman-chocolate-suede",
+   "name": "Comfort Craftsman Chelsea boots, chocolate suede",
+   "brand": "R.M. Williams",
+   "cat": "shoes",
+   "img": "https://images1.vinted.net/t/02_00443_ZDYLfNm5RSt1yq3QhWiK7nGZ/f800/1fd85fbd.webp?s=af6728db80499839766936a4e387302f809e6167",
+   "url": "https://www.vinted.pl/items/10687776246-rm-williams-comfort-craftsman-chokladbrun-mocka-uk-612-g-eu-40",
+   "size": "UK 6.5 G",
+   "color": "brown",
+   "notes": "UK 6½ G (EU 40), made in Australia, resoleable",
+   "placeholder": false,
+   "type": "shoes",
+   "dress": 2,
+   "owned": true,
+   "price": 480.0,
+   "bought": "2026-12",
+   "store": "Vinted",
+   "photo": {
+    "w": 600,
+    "h": 800,
+    "top": 0.0,
+    "hem": 1.0,
+    "bottom": 1.0
+   },
+   "estimated": true
   }
  ]
 }
