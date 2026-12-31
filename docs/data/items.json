@@ -1396,6 +1396,42 @@
     "bottom": 1.0
    },
    "estimated": true
+  },
+  {
+   "id": "herse-relaxed-wool-trousers-light-grey",
+   "name": "Relaxed pleated wool trousers, light grey",
+   "brand": "Herse",
+   "cat": "bottom",
+   "img": "https://cdn.shopify.com/s/files/1/0946/8539/7332/files/HERSEJasnoszarespodniewelnianeoluznymkroju2.jpg?v=1766190060&crop=region&crop_left=384&crop_top=276&crop_width=832&crop_height=1882&width=600",
+   "url": "https://herse.com/products/jasnoszare-spodnie-welniane-o-luznym-kroju",
+   "size": "46",
+   "sizes": {
+    "46": {
+     "waist": 81.0,
+     "hip": 102.0,
+     "length": 105.0,
+     "front rise": 31.0,
+     "back rise": 43.0,
+     "leg opening": 21.0
+    }
+   },
+   "color": "grey",
+   "notes": "100% wool 290 g by Marling & Evans, double pleats, belt loops, turn-ups, horn buttons",
+   "placeholder": false,
+   "type": "trousers",
+   "dress": 3,
+   "owned": true,
+   "price": 600.0,
+   "bought": "2026-12",
+   "store": "Herse",
+   "photo": {
+    "w": 600,
+    "h": 1357,
+    "top": 0.0,
+    "hem": 1.0,
+    "bottom": 1.0
+   },
+   "estimated": false
   }
  ]
 }

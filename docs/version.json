@@ -1,6 +1,11 @@
 {
- "version": "1.0.28",
+ "version": "1.0.29",
  "notes": [
+  {
+   "version": "1.0.29",
+   "date": "2026-12-31",
+   "text": "Herse light grey wool trousers added to your closet"
+  },
   {
    "version": "1.0.28",
    "date": "2026-12-02",
@@ -95,12 +100,7 @@
    "version": "1.0.10",
    "date": "2026-10-12",
    "text": "Added 3 basic T-shirts: black, dark green, white"
-  },
-  {
-   "version": "1.0.9",
-   "date": "2026-10-12",
-   "text": "Added J.Crew Irish linen striped shirt and 2 Reserved turtlenecks"
   }
  ],
- "date": "2026-12-02"
+ "date": "2026-12-31"
 }
